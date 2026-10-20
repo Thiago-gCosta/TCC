@@ -1,7 +1,12 @@
+
 import { requisicao } from "./api";
 import { obterToken } from "./auth";
 
-export async function converterBraile(texto, modo) {
+export async function converterBraile(
+    texto,
+    modo,
+    velocidadeLeitura = 1000
+) {
     const token = obterToken();
 
     const dados = await requisicao("/braile/converter", {
@@ -11,7 +16,8 @@ export async function converterBraile(texto, modo) {
         },
         body: JSON.stringify({
             texto,
-            modo
+            modo,
+            velocidadeLeitura: Number(velocidadeLeitura)
         })
     });
 

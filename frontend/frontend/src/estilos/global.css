@@ -1,0 +1,1155 @@
+:root {
+    --cor-fundo: #FFF7EA;
+    --cor-azul: #3D7EA6;
+    --cor-azul-escuro: #1F4E79;
+    --cor-texto: #172033;
+    --cor-texto-secundario: #667085;
+    --cor-borda: #D6DCE5;
+    --cor-aba: #E7E0D3;
+    --cor-aba-hover: #DCD4C5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/* Elementos compartilhados */
+
+.principal-page,
+.historico-favoritos-page,
+.perfil-page {
+    min-height: 100vh;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* Navbar */
+
+.principal-navbar,
+.historico-favoritos-navbar,
+.perfil-navbar {
+    position: relative;
+    width: 100%;
+    height: 90px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.principal-logo,
+.historico-favoritos-logo,
+.perfil-logo {
+    position: absolute;
+    left: 8%;
+    top: 30px;
+    width: 30px;
+    height: 42px;
+    display: grid;
+    grid-template-columns: repeat(2, 10px);
+    grid-template-rows: repeat(3, 10px);
+    gap: 5px;
+    text-decoration: none;
+}
+
+.principal-logo span,
+.historico-favoritos-logo span,
+.perfil-logo span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cor-azul);
+}
+
+.principal-nav,
+.historico-favoritos-nav,
+.perfil-nav {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.principal-nav a,
+.historico-favoritos-nav a,
+.perfil-nav a {
+    color: var(--cor-azul-escuro);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.principal-nav a:hover,
+.historico-favoritos-nav a:hover,
+.perfil-nav a:hover {
+    opacity: 0.65;
+}
+
+.principal-nav a.active,
+.historico-favoritos-nav a.active,
+.perfil-nav a.active {
+    font-weight: 700;
+}
+
+/* Ações da navbar */
+
+.principal-actions,
+.historico-favoritos-actions,
+.perfil-actions {
+    position: absolute;
+    right: 8%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.principal-logout,
+.principal-menu,
+.historico-favoritos-logout,
+.historico-favoritos-menu,
+.perfil-logout,
+.perfil-menu {
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.principal-logout,
+.historico-favoritos-logout,
+.perfil-logout {
+    color: var(--cor-azul-escuro);
+    border: 1px solid var(--cor-borda);
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.principal-menu,
+.historico-favoritos-menu,
+.perfil-menu {
+    background: var(--cor-azul-escuro);
+    color: #FFFFFF;
+}
+
+.principal-logout,
+.principal-menu,
+.historico-favoritos-logout,
+.historico-favoritos-menu,
+.perfil-logout,
+.perfil-menu {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.principal-logout:hover,
+.principal-menu:hover,
+.historico-favoritos-logout:hover,
+.historico-favoritos-menu:hover,
+.perfil-logout:hover,
+.perfil-menu:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+/* Conteúdo */
+
+.principal-content,
+.historico-favoritos-content,
+.perfil-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 30px 80px;
+}
+
+.principal-brand,
+.historico-favoritos-brand,
+.perfil-brand {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.principal-brand h1,
+.historico-favoritos-brand h1,
+.perfil-brand h1 {
+    margin: 0;
+    color: var(--cor-azul);
+    font-size: 54px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    margin-left: 0.18em;
+    text-shadow: 1px 2px 2px rgba(23, 32, 51, 0.2);
+}
+
+.principal-brand p,
+.historico-favoritos-brand p,
+.perfil-brand p {
+    margin-top: 8px;
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+}
+
+/* Cards compartilhados */
+
+.principal-tab-card,
+.historico-favoritos-card,
+.perfil-card {
+    overflow: hidden;
+    background: var(--cor-azul);
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(31, 78, 121, 0.15);
+}
+
+/* Footer */
+
+.principal-footer,
+.historico-favoritos-footer,
+.perfil-footer {
+    position: relative;
+    z-index: 2;
+    background: var(--cor-azul-escuro);
+    padding: 55px 8% 25px;
+    color: #FFFFFF;
+    overflow: hidden;
+}
+
+.principal-footer-main,
+.historico-favoritos-footer-main,
+.perfil-footer-main {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 70px;
+}
+
+.principal-footer-brand,
+.historico-favoritos-footer-brand,
+.perfil-footer-brand {
+    max-width: 330px;
+}
+
+.principal-footer-logo,
+.historico-favoritos-footer-logo,
+.perfil-footer-logo {
+    display: grid;
+    grid-template-columns: repeat(2, 10px);
+    grid-template-rows: repeat(3, 10px);
+    gap: 5px;
+    width: 30px;
+    height: 40px;
+    margin-bottom: 16px;
+}
+
+.principal-footer-logo span,
+.historico-favoritos-footer-logo span,
+.perfil-footer-logo span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+.principal-footer-brand h3,
+.historico-favoritos-footer-brand h3,
+.perfil-footer-brand h3 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    letter-spacing: 0.08em;
+}
+
+.principal-footer-brand p,
+.historico-favoritos-footer-brand p,
+.perfil-footer-brand p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.principal-footer-column,
+.historico-favoritos-footer-column,
+.perfil-footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.principal-footer-column h4,
+.historico-favoritos-footer-column h4,
+.perfil-footer-column h4 {
+    margin: 0 0 5px;
+    font-size: 14px;
+}
+
+.principal-footer-column a,
+.historico-favoritos-footer-column a,
+.perfil-footer-column a {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.principal-footer-column a:hover,
+.historico-favoritos-footer-column a:hover,
+.perfil-footer-column a:hover {
+    color: #FFFFFF;
+}
+
+.principal-footer-bottom,
+.historico-favoritos-footer-bottom,
+.perfil-footer-bottom {
+    margin: 45px 0 0;
+    padding: 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+}
+
+/* Responsividade compartilhada */
+
+@media (max-width: 750px) {
+    .principal-navbar,
+    .historico-favoritos-navbar,
+    .perfil-navbar {
+        height: auto;
+        padding: 90px 20px 20px;
+    }
+
+    .principal-logo,
+    .historico-favoritos-logo,
+    .perfil-logo {
+        left: 20px;
+        top: 30px;
+    }
+
+    .principal-actions,
+    .historico-favoritos-actions,
+    .perfil-actions {
+        right: 20px;
+        top: 25px;
+    }
+
+    .principal-nav,
+    .historico-favoritos-nav,
+    .perfil-nav {
+        gap: 20px;
+    }
+
+    .principal-brand h1,
+    .historico-favoritos-brand h1,
+    .perfil-brand h1 {
+        font-size: 42px;
+    }
+
+    .principal-footer-main,
+    .historico-favoritos-footer-main,
+    .perfil-footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    .principal-footer-brand,
+    .historico-favoritos-footer-brand,
+    .perfil-footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 500px) {
+    .principal-content,
+    .historico-favoritos-content,
+    .perfil-content {
+        padding: 25px 15px 60px;
+    }
+
+    .principal-brand h1,
+    .historico-favoritos-brand h1,
+    .perfil-brand h1 {
+        font-size: 34px;
+    }
+
+    .principal-footer-main,
+    .historico-favoritos-footer-main,
+    .perfil-footer-main {
+        grid-template-columns: 1fr;
+    }
+
+    .principal-footer-brand,
+    .historico-favoritos-footer-brand,
+    .perfil-footer-brand {
+        grid-column: auto;
+    }
+
+    .principal-footer-bottom,
+    .historico-favoritos-footer-bottom,
+    .perfil-footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+/* Acessibilidade - perfil PARCIAL */
+
+body.acessibilidade-parcial {
+    --cor-fundo: #FFFFFF;
+    --cor-azul: #000000;
+    --cor-azul-escuro: #000000;
+    --cor-texto: #000000;
+    --cor-texto-secundario: #000000;
+    --cor-borda: #000000;
+    --cor-aba: #FFFFFF;
+    --cor-aba-hover: #E6E6E6;
+
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 18px;
+}
+
+/* Foco */
+
+body.acessibilidade-parcial :focus-visible {
+    outline: 4px solid #000000;
+    outline-offset: 4px;
+}
+
+/* Links */
+
+body.acessibilidade-parcial a {
+    color: #000000;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+body.acessibilidade-parcial a:hover {
+    opacity: 1;
+    background: #000000;
+    color: #FFFFFF;
+}
+
+/* Botões */
+
+body.acessibilidade-parcial button {
+    min-height: 52px;
+    padding: 12px 20px;
+    border: 3px solid #000000;
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body.acessibilidade-parcial button:hover {
+    background: #000000;
+    color: #FFFFFF;
+    opacity: 1;
+    transform: none;
+}
+
+/* Campos de formulário */
+
+body.acessibilidade-parcial input,
+body.acessibilidade-parcial textarea,
+body.acessibilidade-parcial select {
+    border: 3px solid #000000;
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 18px;
+}
+
+body.acessibilidade-parcial input {
+    min-height: 52px;
+    padding: 12px 15px;
+}
+
+body.acessibilidade-parcial textarea {
+    min-height: 220px;
+    padding: 18px;
+    line-height: 1.6;
+}
+
+body.acessibilidade-parcial select {
+    min-height: 52px;
+    padding: 0 15px;
+}
+
+body.acessibilidade-parcial input::placeholder,
+body.acessibilidade-parcial textarea::placeholder {
+    color: #333333;
+    opacity: 1;
+}
+
+body.acessibilidade-parcial input:focus,
+body.acessibilidade-parcial textarea:focus,
+body.acessibilidade-parcial select:focus {
+    border-color: #000000;
+    box-shadow: none;
+}
+
+/* Páginas */
+
+body.acessibilidade-parcial .principal-page,
+body.acessibilidade-parcial .historico-favoritos-page,
+body.acessibilidade-parcial .perfil-page {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+/* Navbar */
+
+body.acessibilidade-parcial .principal-nav,
+body.acessibilidade-parcial .historico-favoritos-nav,
+body.acessibilidade-parcial .perfil-nav {
+    gap: 42px;
+}
+
+body.acessibilidade-parcial .principal-nav a,
+body.acessibilidade-parcial .historico-favoritos-nav a,
+body.acessibilidade-parcial .perfil-nav a {
+    color: #000000;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+body.acessibilidade-parcial .principal-nav a:hover,
+body.acessibilidade-parcial .historico-favoritos-nav a:hover,
+body.acessibilidade-parcial .perfil-nav a:hover {
+    background: #000000;
+    color: #FFFFFF;
+    opacity: 1;
+}
+
+body.acessibilidade-parcial .principal-nav a.active,
+body.acessibilidade-parcial .historico-favoritos-nav a.active,
+body.acessibilidade-parcial .perfil-nav a.active {
+    font-weight: 900;
+    text-decoration-thickness: 3px;
+}
+
+/* Logo */
+
+body.acessibilidade-parcial .principal-logo span,
+body.acessibilidade-parcial .historico-favoritos-logo span,
+body.acessibilidade-parcial .perfil-logo span {
+    background: #000000;
+}
+
+/* Ações da navbar */
+
+body.acessibilidade-parcial .principal-actions,
+body.acessibilidade-parcial .historico-favoritos-actions,
+body.acessibilidade-parcial .perfil-actions {
+    gap: 12px;
+}
+
+body.acessibilidade-parcial .principal-logout,
+body.acessibilidade-parcial .historico-favoritos-logout,
+body.acessibilidade-parcial .perfil-logout,
+body.acessibilidade-parcial .principal-menu,
+body.acessibilidade-parcial .historico-favoritos-menu,
+body.acessibilidade-parcial .perfil-menu {
+    min-height: 54px;
+    padding: 12px 21px;
+    border: 3px solid #000000;
+    border-radius: 7px;
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: none;
+    transform: none;
+}
+
+body.acessibilidade-parcial .principal-logout,
+body.acessibilidade-parcial .historico-favoritos-logout,
+body.acessibilidade-parcial .perfil-logout {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+body.acessibilidade-parcial .principal-menu,
+body.acessibilidade-parcial .historico-favoritos-menu,
+body.acessibilidade-parcial .perfil-menu {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+body.acessibilidade-parcial .principal-logout:hover,
+body.acessibilidade-parcial .historico-favoritos-logout:hover,
+body.acessibilidade-parcial .perfil-logout:hover {
+    background: #000000;
+    color: #FFFFFF;
+    opacity: 1;
+}
+
+body.acessibilidade-parcial .principal-menu:hover,
+body.acessibilidade-parcial .historico-favoritos-menu:hover,
+body.acessibilidade-parcial .perfil-menu:hover {
+    background: #FFFFFF;
+    color: #000000;
+    opacity: 1;
+}
+
+/* Títulos */
+
+body.acessibilidade-parcial .principal-brand h1,
+body.acessibilidade-parcial .historico-favoritos-brand h1,
+body.acessibilidade-parcial .perfil-brand h1 {
+    color: #000000;
+    font-size: 64px;
+    font-weight: 900;
+    text-shadow: none;
+}
+
+body.acessibilidade-parcial .principal-brand p,
+body.acessibilidade-parcial .historico-favoritos-brand p,
+body.acessibilidade-parcial .perfil-brand p {
+    margin-top: 12px;
+    color: #000000;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Cards */
+
+body.acessibilidade-parcial .principal-tab-card,
+body.acessibilidade-parcial .historico-favoritos-card,
+body.acessibilidade-parcial .perfil-card,
+body.acessibilidade-parcial .converter-card {
+    background: #000000;
+    border: 3px solid #000000;
+    box-shadow: none;
+}
+
+/* Abas */
+
+body.acessibilidade-parcial .principal-tabs,
+body.acessibilidade-parcial .historico-favoritos-tabs {
+    gap: 8px;
+}
+
+body.acessibilidade-parcial .principal-tab,
+body.acessibilidade-parcial .historico-favoritos-tab {
+    min-height: 52px;
+    padding: 13px 21px;
+    border: 3px solid #000000;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    background: #FFFFFF;
+    color: #000000;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+body.acessibilidade-parcial .principal-tab:hover,
+body.acessibilidade-parcial .historico-favoritos-tab:hover {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+body.acessibilidade-parcial .principal-tab.active,
+body.acessibilidade-parcial .historico-favoritos-tab.active {
+    background: #000000;
+    color: #FFFFFF;
+    border-color: #000000;
+    border-bottom: 3px solid #000000;
+}
+
+/* Conteúdo do conversor */
+
+body.acessibilidade-parcial .converter-header {
+    padding: 34px 40px 28px;
+}
+
+body.acessibilidade-parcial .converter-body {
+    padding: 34px 40px 42px;
+}
+
+body.acessibilidade-parcial .converter-header h2,
+body.acessibilidade-parcial .principal-tab-card-header h2,
+body.acessibilidade-parcial .historico-favoritos-card-header h2,
+body.acessibilidade-parcial .perfil-card-header h2 {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+body.acessibilidade-parcial .converter-label,
+body.acessibilidade-parcial .historico-favoritos-label,
+body.acessibilidade-parcial .perfil-label {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+body.acessibilidade-parcial .converter-body > label,
+body.acessibilidade-parcial .option-group label {
+    margin-bottom: 10px;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* Status do dispositivo */
+
+body.acessibilidade-parcial .device-status {
+    padding: 10px 15px;
+    border: 3px solid #FFFFFF;
+    background: #000000;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+body.acessibilidade-parcial .device-status span {
+    width: 11px;
+    height: 11px;
+    border: 2px solid #FFFFFF;
+}
+
+/* Botão converter */
+
+body.acessibilidade-parcial .converter-button {
+    min-height: 62px;
+    margin-top: 28px;
+    border: 3px solid #FFFFFF;
+    background: #000000;
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+body.acessibilidade-parcial .converter-button:hover {
+    background: #FFFFFF;
+    color: #000000;
+    opacity: 1;
+    transform: none;
+}
+
+/* Resultado */
+
+body.acessibilidade-parcial .converter-result {
+    margin-top: 32px;
+    padding-top: 32px;
+}
+
+body.acessibilidade-parcial .converter-result h3 {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+body.acessibilidade-parcial .result-message {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Botão de favorito */
+
+body.acessibilidade-parcial .favorite-button {
+    min-width: 56px;
+    min-height: 56px;
+    padding: 6px 13px;
+    border: 3px solid #FFFFFF;
+    background: #000000;
+    color: #FFFFFF;
+    font-size: 34px;
+}
+
+body.acessibilidade-parcial .favorite-button:hover {
+    background: #FFFFFF;
+    color: #000000;
+    transform: none;
+}
+
+/* Histórico */
+
+body.acessibilidade-parcial .principal-history-list,
+body.acessibilidade-parcial .historico-favoritos-list {
+    padding-top: 14px;
+    padding-bottom: 25px;
+}
+
+body.acessibilidade-parcial .principal-history-item,
+body.acessibilidade-parcial .historico-favoritos-item {
+    min-height: 82px;
+    padding: 20px 0;
+    border-bottom-color: #FFFFFF;
+}
+
+body.acessibilidade-parcial .principal-history-item h3,
+body.acessibilidade-parcial .historico-favoritos-item-content h3 {
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+body.acessibilidade-parcial .principal-history-item span,
+body.acessibilidade-parcial .historico-favoritos-item-content span {
+    color: #FFFFFF;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+body.acessibilidade-parcial .principal-history-item button,
+body.acessibilidade-parcial .historico-favoritos-item > button,
+body.acessibilidade-parcial .historico-favoritos-item-actions button {
+    min-height: 52px;
+    padding: 11px 18px;
+    border: 3px solid #FFFFFF;
+    background: #000000;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+body.acessibilidade-parcial .principal-history-item button:hover,
+body.acessibilidade-parcial .historico-favoritos-item > button:hover,
+body.acessibilidade-parcial .historico-favoritos-item-actions button:hover {
+    background: #FFFFFF;
+    color: #000000;
+    transform: none;
+}
+
+/* Paginação */
+
+body.acessibilidade-parcial .historico-paginacao {
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 30px;
+}
+
+body.acessibilidade-parcial .historico-pagina {
+    width: 18px;
+    height: 18px;
+    border: 3px solid #000000;
+    background: #FFFFFF;
+}
+
+body.acessibilidade-parcial .historico-pagina.active {
+    background: #000000;
+}
+
+/* Perfil */
+
+body.acessibilidade-parcial .perfil-card-header {
+    padding: 34px 40px 28px;
+}
+
+body.acessibilidade-parcial .perfil-info {
+    padding: 14px 40px 30px;
+}
+
+body.acessibilidade-parcial .perfil-info-item {
+    padding: 22px 0;
+    gap: 9px;
+}
+
+body.acessibilidade-parcial .perfil-info-item span,
+body.acessibilidade-parcial .perfil-config-item p {
+    color: #FFFFFF;
+    font-size: 16px;
+}
+
+body.acessibilidade-parcial .perfil-info-item strong,
+body.acessibilidade-parcial .perfil-config-item h3 {
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+body.acessibilidade-parcial .perfil-configuracoes {
+    padding: 14px 40px 30px;
+}
+
+body.acessibilidade-parcial .perfil-config-item {
+    min-height: 85px;
+    padding: 21px 0;
+}
+
+body.acessibilidade-parcial .perfil-config-item > span {
+    padding: 10px 15px;
+    border: 3px solid #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Rodapé */
+
+body.acessibilidade-parcial .principal-footer,
+body.acessibilidade-parcial .historico-favoritos-footer,
+body.acessibilidade-parcial .perfil-footer {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+body.acessibilidade-parcial .principal-footer-column a,
+body.acessibilidade-parcial .historico-favoritos-footer-column a,
+body.acessibilidade-parcial .perfil-footer-column a {
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+body.acessibilidade-parcial .principal-footer-column a:hover,
+body.acessibilidade-parcial .historico-favoritos-footer-column a:hover,
+body.acessibilidade-parcial .perfil-footer-column a:hover {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+body.acessibilidade-parcial .principal-footer-brand p,
+body.acessibilidade-parcial .historico-favoritos-footer-brand p,
+body.acessibilidade-parcial .perfil-footer-brand p {
+    color: #FFFFFF;
+    font-size: 15px;
+}
+
+body.acessibilidade-parcial .principal-footer-bottom,
+body.acessibilidade-parcial .historico-favoritos-footer-bottom,
+body.acessibilidade-parcial .perfil-footer-bottom {
+    border-top-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+/* Home */
+
+body.acessibilidade-parcial .navbar {
+    background: #FFFFFF;
+}
+
+body.acessibilidade-parcial .logo span {
+    background: #000000;
+}
+
+body.acessibilidade-parcial .nav-links {
+    gap: 46px;
+}
+
+body.acessibilidade-parcial .nav-links a {
+    color: #000000;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+body.acessibilidade-parcial .login-button {
+    min-height: 54px;
+    padding: 12px 21px;
+    border: 3px solid #000000;
+    background: #000000;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+body.acessibilidade-parcial .login-button:hover {
+    background: #FFFFFF;
+    color: #000000;
+    opacity: 1;
+    transform: none;
+}
+
+body.acessibilidade-parcial .hero,
+body.acessibilidade-parcial .project-section {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+body.acessibilidade-parcial .hero-label,
+body.acessibilidade-parcial .project-content .section-label {
+    color: #000000;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+body.acessibilidade-parcial .hero h1,
+body.acessibilidade-parcial .project-content h2 {
+    color: #000000;
+    font-weight: 900;
+}
+
+body.acessibilidade-parcial .hero-subtitle,
+body.acessibilidade-parcial .project-content > p {
+    color: #000000;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+body.acessibilidade-parcial .device-scroll::before {
+    background: #000000;
+    border: 3px solid #000000;
+}
+
+body.acessibilidade-parcial .about-section {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+body.acessibilidade-parcial .about-content h2,
+body.acessibilidade-parcial .about-content > p:last-child {
+    color: #FFFFFF;
+}
+
+body.acessibilidade-parcial .project-button {
+    min-height: 54px;
+    padding: 12px 22px;
+    border: 3px solid #000000;
+    background: #000000;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+body.acessibilidade-parcial .project-button:hover {
+    background: #FFFFFF;
+    color: #000000;
+    opacity: 1;
+}
+
+body.acessibilidade-parcial .footer {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+body.acessibilidade-parcial .footer-column a {
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+body.acessibilidade-parcial .footer-column a:hover {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+body.acessibilidade-parcial .footer-brand p {
+    color: #FFFFFF;
+    font-size: 15px;
+}
+
+body.acessibilidade-parcial .footer-bottom {
+    border-top-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+/* Redução de elementos decorativos */
+
+body.acessibilidade-parcial .principal-tab-card,
+body.acessibilidade-parcial .historico-favoritos-card,
+body.acessibilidade-parcial .perfil-card,
+body.acessibilidade-parcial .converter-card,
+body.acessibilidade-parcial .principal-brand h1,
+body.acessibilidade-parcial .historico-favoritos-brand h1,
+body.acessibilidade-parcial .perfil-brand h1 {
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* Telas menores */
+
+@media (max-width: 750px) {
+    body.acessibilidade-parcial .principal-nav,
+    body.acessibilidade-parcial .historico-favoritos-nav,
+    body.acessibilidade-parcial .perfil-nav {
+        gap: 24px;
+    }
+
+    body.acessibilidade-parcial .principal-nav a,
+    body.acessibilidade-parcial .historico-favoritos-nav a,
+    body.acessibilidade-parcial .perfil-nav a {
+        font-size: 17px;
+    }
+
+    body.acessibilidade-parcial .principal-brand h1,
+    body.acessibilidade-parcial .historico-favoritos-brand h1,
+    body.acessibilidade-parcial .perfil-brand h1 {
+        font-size: 48px;
+    }
+
+    body.acessibilidade-parcial .converter-header,
+    body.acessibilidade-parcial .converter-body,
+    body.acessibilidade-parcial .perfil-card-header {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    body.acessibilidade-parcial .perfil-info,
+    body.acessibilidade-parcial .perfil-configuracoes {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+}
+
+@media (max-width: 500px) {
+    body.acessibilidade-parcial .principal-brand h1,
+    body.acessibilidade-parcial .historico-favoritos-brand h1,
+    body.acessibilidade-parcial .perfil-brand h1 {
+        font-size: 40px;
+    }
+
+    body.acessibilidade-parcial .principal-nav,
+    body.acessibilidade-parcial .historico-favoritos-nav,
+    body.acessibilidade-parcial .perfil-nav {
+        gap: 15px;
+    }
+
+    body.acessibilidade-parcial .principal-nav a,
+    body.acessibilidade-parcial .historico-favoritos-nav a,
+    body.acessibilidade-parcial .perfil-nav a {
+        font-size: 15px;
+    }
+
+    body.acessibilidade-parcial .principal-logout,
+    body.acessibilidade-parcial .historico-favoritos-logout,
+    body.acessibilidade-parcial .perfil-logout,
+    body.acessibilidade-parcial .principal-menu,
+    body.acessibilidade-parcial .historico-favoritos-menu,
+    body.acessibilidade-parcial .perfil-menu {
+        padding: 10px 14px;
+        font-size: 15px;
+    }
+
+    body.acessibilidade-parcial .converter-header,
+    body.acessibilidade-parcial .converter-body,
+    body.acessibilidade-parcial .perfil-card-header {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    body.acessibilidade-parcial .perfil-info,
+    body.acessibilidade-parcial .perfil-configuracoes {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+}

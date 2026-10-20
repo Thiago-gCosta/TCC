@@ -1,0 +1,270 @@
+
+/* Repositório: estilos exclusivos desta página */
+
+.repositorio-page {
+  min-height: 100vh;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+/* Cabeçalho: reaproveita principal-navbar e principal-logo */
+
+.repositorio-navbar {
+  gap: 0;
+}
+
+/* Categorias no centro */
+
+.repositorio-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 38px;
+}
+
+.repositorio-nav button {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--cor-azul);
+  font: inherit;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.repositorio-nav button:hover,
+.repositorio-nav button.ativo {
+  color: var(--cor-azul-escuro);
+}
+
+.repositorio-nav button.ativo {
+  font-weight: 600;
+}
+
+.repositorio-nav button:focus-visible {
+  outline: 2px solid var(--cor-azul);
+  outline-offset: 5px;
+}
+
+/* Ação à direita: Login azul, sem o botão Perfil */
+
+.repositorio-navbar .repositorio-actions {
+  position: absolute;
+  right: 8%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.repositorio-navbar .repositorio-actions .principal-logout {
+  padding: 10px 18px;
+  border: 1px solid var(--cor-azul-escuro);
+  border-radius: 7px;
+  background: var(--cor-azul-escuro);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 3px rgb(0 0 0 / 20%);
+}
+
+.repositorio-navbar .repositorio-actions .principal-logout:hover {
+  background: #173D60;
+  color: #FFFFFF;
+}
+
+/* Área de conteúdo */
+
+.repositorio-conteudo {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 35px 30px 80px;
+}
+
+.repositorio-apresentacao,
+.repositorio-bloco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 22px;
+}
+
+.repositorio-apresentacao {
+  margin-bottom: 20px;
+}
+
+.repositorio-apresentacao-azul,
+.repositorio-bloco-azul {
+  background: var(--cor-azul);
+  color: #FFFFFF;
+}
+
+.repositorio-apresentacao-cinza,
+.repositorio-bloco-cinza {
+  background: #D9D9D9;
+  color: var(--cor-azul);
+}
+
+.repositorio-apresentacao-azul,
+.repositorio-apresentacao-cinza,
+.repositorio-bloco-azul,
+.repositorio-bloco-cinza {
+  min-width: 0;
+  min-height: 200px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.repositorio-apresentacao h1 {
+  margin: 0 0 18px;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.repositorio-apresentacao p,
+.repositorio-bloco p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.repositorio-bloco h3 {
+  margin: 0 0 16px;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.repositorio-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.repositorio-bloco {
+  min-height: 220px;
+}
+
+/* Imagens */
+
+.repositorio-apresentacao-cinza img,
+.repositorio-bloco img {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  max-height: 320px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.repositorio-imagem-vazia {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 1px dashed currentColor;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.repositorio-bloco-azul .repositorio-imagem-vazia {
+  color: #FFFFFF;
+}
+
+.repositorio-bloco-cinza .repositorio-imagem-vazia,
+.repositorio-apresentacao-cinza .repositorio-imagem-vazia {
+  color: var(--cor-texto-secundario);
+}
+
+/* Alternância de imagem e texto */
+
+.repositorio-bloco-imagem-primeiro .repositorio-bloco-azul {
+  order: 0;
+}
+
+.repositorio-bloco-imagem-primeiro .repositorio-bloco-cinza {
+  order: 1;
+}
+
+/* Responsividade */
+
+@media (max-width: 1000px) {
+  .repositorio-navbar {
+    height: auto;
+    min-height: 90px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .repositorio-nav {
+    gap: 12px 20px;
+  }
+
+  .repositorio-nav button {
+    font-size: 1rem;
+  }
+
+  .repositorio-conteudo {
+    padding-top: 25px;
+  }
+}
+
+@media (max-width: 760px) {
+  .repositorio-navbar {
+    height: auto;
+    padding-bottom: 70px;
+  }
+
+  .repositorio-nav {
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+
+  .repositorio-navbar .repositorio-actions {
+    right: 8%;
+    bottom: 15px;
+  }
+
+  .repositorio-apresentacao,
+  .repositorio-bloco {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .repositorio-apresentacao-azul,
+  .repositorio-apresentacao-cinza,
+  .repositorio-bloco-azul,
+  .repositorio-bloco-cinza {
+    min-height: 170px;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .repositorio-conteudo {
+    padding: 20px 18px 45px;
+  }
+
+  .repositorio-nav {
+    gap: 8px 14px;
+  }
+
+  .repositorio-nav button {
+    font-size: 0.95rem;
+  }
+
+  .repositorio-apresentacao-azul,
+  .repositorio-apresentacao-cinza,
+  .repositorio-bloco-azul,
+  .repositorio-bloco-cinza {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,304 @@
+/* Cards */
+
+.perfil-card {
+    margin-bottom: 25px;
+}
+
+.perfil-card:last-child {
+    margin-bottom: 0;
+}
+
+.perfil-card-header {
+    padding: 30px 38px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.perfil-label {
+    display: block;
+    margin-bottom: 7px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.perfil-card-header h2 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+/* Informações da conta */
+
+.perfil-info {
+    padding: 10px 38px 25px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 45px;
+}
+
+.perfil-info-item {
+    min-width: 0;
+    padding: 19px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.perfil-info-item span {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 12px;
+}
+
+.perfil-info-item strong {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.perfil-info-item:nth-last-child(-n + 2) {
+    border-bottom: none;
+}
+
+/* Configurações */
+
+.perfil-configuracoes {
+    padding: 10px 38px 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.perfil-config-item {
+    min-height: 75px;
+    padding: 18px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.perfil-config-item:last-child {
+    border-bottom: none;
+}
+
+.perfil-config-item > div:first-child {
+    min-width: 0;
+}
+
+.perfil-config-item h3 {
+    margin: 0 0 6px;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.perfil-config-item p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Campos editáveis */
+
+.perfil-config-select,
+.perfil-config-input {
+    box-sizing: border-box;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.perfil-config-select {
+    flex-shrink: 0;
+    min-width: 155px;
+    cursor: pointer;
+}
+
+.perfil-config-select option {
+    background: #202020;
+    color: #FFFFFF;
+}
+
+.perfil-config-input-wrapper {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.perfil-config-input {
+    width: 125px;
+}
+
+.perfil-config-input-wrapper > span {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+}
+
+.perfil-config-select:focus-visible,
+.perfil-config-input:focus-visible {
+    border-color: #FFFFFF;
+    outline: 3px solid rgba(255, 255, 255, 0.25);
+    outline-offset: 2px;
+}
+
+.perfil-config-select:hover,
+.perfil-config-input:hover {
+    background: rgba(255, 255, 255, 0.13);
+}
+
+/* Ações das configurações */
+
+.perfil-config-acoes {
+    padding: 0 38px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.perfil-salvar {
+    min-height: 44px;
+    padding: 12px 20px;
+    border: 1px solid #FFFFFF;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #151515;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.perfil-salvar:hover:not(:disabled) {
+    background: transparent;
+    color: #FFFFFF;
+}
+
+.perfil-salvar:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 4px;
+}
+
+.perfil-salvar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.perfil-mensagem {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.perfil-mensagem.sucesso {
+    color: #9BE7B0;
+}
+
+.perfil-mensagem.erro {
+    color: #FFAAAA;
+}
+
+/* Carregamento e erro */
+
+.perfil-empty {
+    min-height: 300px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.perfil-empty h3 {
+    margin: 0 0 8px;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.perfil-empty p {
+    max-width: 500px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Responsividade */
+
+@media (max-width: 750px) {
+    .perfil-info {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-info-item:nth-last-child(-n + 2) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .perfil-info-item:last-child {
+        border-bottom: none;
+    }
+
+    .perfil-config-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .perfil-config-select,
+    .perfil-config-input-wrapper {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 500px) {
+    .perfil-card-header {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .perfil-info {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .perfil-configuracoes {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .perfil-config-acoes {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .perfil-config-select {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .perfil-config-input {
+        width: 120px;
+    }
+
+    .perfil-salvar {
+        width: 100%;
+    }
+}

@@ -2,9 +2,8 @@
 #include <WebSocketsClient.h>
 #include <ArduinoJson.h>
 
-const char* SSID = "";
+const char* SSID = "VETORIAL_49";
 const char* SENHA = "";
-
 const char* SERVER_IP = "";
 const int SERVER_PORT = 3000;
 const char* SERVER_PATH = "/esp32";

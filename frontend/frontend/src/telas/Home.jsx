@@ -19,7 +19,7 @@ function Home() {
                     <Link to="/">Home</Link>
                     <a href="#sobre">Sobre</a>
                     <a href="#projeto">Projeto</a>
-                    <a href="#repository">Repositório</a>
+                    <a href="/repositorio">Repositório</a>
                 </nav>
 
                 <Link to="/login" className="login-button">
@@ -117,7 +117,7 @@ function Home() {
                 <div className="footer-column">
                     <h4>Projeto</h4>
 
-                    <a href="#repository">Repositório</a>
+                    <a href="/repositorio">Repositório</a>
                     <a href="#projeto">Documentação</a>
                     <Link to="/login">Login</Link>
                 </div>

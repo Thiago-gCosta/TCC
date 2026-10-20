@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `configuracoes` MODIFY `tema` ENUM('CLARO', 'ESCURO', 'SISTEMA', 'PARCIAL', 'AUXILIAR') NOT NULL DEFAULT 'SISTEMA';
