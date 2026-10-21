@@ -1,6 +1,6 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { aplicarAcessibilidade } from "../servicos/auth";
 import "../estilos/repositorio.css";
 
 const conteudos = {
@@ -96,7 +96,7 @@ const secoes = [
 
 function LogoCECODE() {
   return (
-    <span className="repositorio-logo" aria-label="CECODE">
+    <span className="repositorio-logo" aria-label="CECODE" aria-hidden="true">
       <span />
       <span />
       <span />
@@ -112,7 +112,7 @@ function Rodape() {
     <footer className="principal-footer">
       <div className="principal-footer-main">
         <div className="principal-footer-brand">
-          <div className="principal-footer-logo">
+          <div className="principal-footer-logo" aria-hidden="true">
             <span />
             <span />
             <span />
@@ -192,47 +192,73 @@ function BlocoConteudo({ item, indice }) {
 
 export default function Repositorio() {
   const [secaoAtiva, setSecaoAtiva] = useState("Sobre");
+  const [tema, setTema] = useState("SISTEMA");
+
+  useEffect(() => {
+    const temaSalvo = localStorage.getItem("perfilVisao") || "SISTEMA";
+    setTema(temaSalvo);
+    aplicarAcessibilidade(temaSalvo);
+  }, []);
+
+  function handleMudarTema(novoTema) {
+    setTema(novoTema);
+    localStorage.setItem("perfilVisao", novoTema);
+    aplicarAcessibilidade(novoTema);
+  }
 
   const conteudo = conteudos[secaoAtiva];
 
   return (
     <div className="repositorio-page">
-      
-<header className="principal-navbar repositorio-navbar">
-  <Link
-    to="/principal"
-    className="principal-logo"
-    aria-label="CECODE — Início"
-  >
-    <span />
-    <span />
-    <span />
-    <span />
-    <span />
-    <span />
-  </Link>
+      <header className="principal-navbar repositorio-navbar">
+        <Link
+          to="/"
+          className="principal-logo"
+          aria-label="CECODE — Início"
+        >
+          <div aria-hidden="true" style={{ display: "contents" }}>
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+        </Link>
 
-  <nav className="repositorio-nav" aria-label="Navegação do repositório">
-    {secoes.map((secao) => (
-      <button
-        key={secao}
-        type="button"
-        className={secaoAtiva === secao ? "ativo" : ""}
-        aria-pressed={secaoAtiva === secao}
-        onClick={() => setSecaoAtiva(secao)}
-      >
-        {secao}
-      </button>
-    ))}
-  </nav>
+        <nav className="repositorio-nav" role="tablist" aria-label="Navegação do repositório">
+          {secoes.map((secao) => (
+            <button
+              key={secao}
+              type="button"
+              role="tab"
+              aria-selected={secaoAtiva === secao}
+              className={secaoAtiva === secao ? "ativo" : ""}
+              onClick={() => setSecaoAtiva(secao)}
+            >
+              {secao}
+            </button>
+          ))}
+        </nav>
 
-  <div className="principal-actions repositorio-actions">
-    <Link to="/login" className="principal-logout">
-      Login
-    </Link>
-  </div>
-</header>
+        <div className="principal-actions repositorio-actions" style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+          {/* Seletor de acessibilidade acessível sem login */}
+          <select
+            value={tema}
+            onChange={(e) => handleMudarTema(e.target.value)}
+            className="perfil-config-select"
+            aria-label="Perfil de visão da interface"
+          >
+            <option value="SISTEMA">Visão completa</option>
+            <option value="PARCIAL">Visão parcial</option>
+            <option value="AUXILIAR">Visão auxiliar</option>
+          </select>
 
+          <Link to="/login" className="principal-logout">
+            Login
+          </Link>
+        </div>
+      </header>
 
       <main className="repositorio-conteudo" aria-live="polite">
         <section className="repositorio-apresentacao">

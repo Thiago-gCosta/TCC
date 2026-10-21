@@ -1,4 +1,3 @@
-
 const prisma = require("../config/prisma");
 const AppError = require("../errors/AppError");
 const bcrypt = require("bcrypt");
@@ -23,13 +22,23 @@ class UserService {
             10
         );
 
+        // Extrahendis solum proprietates congruentes ad model Usuario
+        const { nome, email, descricao, perfilVisao } = data;
+
         const usuario = await prisma.usuario.create({
             data: {
-                ...data,
+                nome,
+                email,
+                descricao,
                 senha: senhaCriptografada,
                 configuracao: {
-                    create: {}
+                    create: {
+                        perfilVisao: perfilVisao || "COMPLETA"
+                    }
                 }
+            },
+            include: {
+                configuracao: true
             }
         });
 
@@ -77,7 +86,7 @@ class UserService {
                 usuarioId: id
             },
             data: {
-                tema: data.tema,
+                perfilVisao: data.perfilVisao,
                 velocidadeLeitura: data.velocidadeLeitura
             }
         });

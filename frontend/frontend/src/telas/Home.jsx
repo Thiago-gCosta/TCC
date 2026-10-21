@@ -6,20 +6,22 @@ function Home() {
     return (
         <main className="home">
             <header className="navbar">
-                <Link to="/" className="logo" aria-label="CECODE">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                <Link to="/" className="logo" aria-label="CECODE - Página Inicial">
+                    <div aria-hidden="true" className="logo-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
                 </Link>
 
-                <nav className="nav-links">
+                <nav className="nav-links" aria-label="Navegação Principal">
                     <Link to="/">Home</Link>
                     <a href="#sobre">Sobre</a>
                     <a href="#projeto">Projeto</a>
-                    <a href="/repositorio">Repositório</a>
+                    <Link to="/repositorio">Repositório</Link>
                 </nav>
 
                 <Link to="/login" className="login-button">
@@ -29,15 +31,10 @@ function Home() {
 
             <section className="hero">
                 <div className="hero-content">
-                    <p className="hero-label">
-                        TECNOLOGIA E ACESSIBILIDADE
-                    </p>
-
+                    <p className="hero-label">TECNOLOGIA E ACESSIBILIDADE</p>
                     <h1>CECODE</h1>
-
                     <p className="hero-subtitle">
-                        Uma ferramenta para auxiliar a aprendizagem
-                        do sistema braile.
+                        Uma ferramenta para auxiliar a aprendizagem do sistema braile.
                     </p>
                 </div>
 
@@ -46,51 +43,35 @@ function Home() {
 
             <section className="about-section" id="sobre">
                 <div className="about-content">
-                    <p className="section-label">
-                        SOBRE O CECODE
-                    </p>
-
+                    <p className="section-label">SOBRE O CECODE</p>
                     <h2>
-                        Tecnologia para tornar o aprendizado
-                        do braile mais acessível.
+                        Tecnologia para tornar o aprendizado do braile mais acessível.
                     </h2>
-
-                    <p>
-                        O CECODE utiliza tecnologia, fabricação digital
-                        e recursos de acessibilidade para auxiliar no
-                        aprendizado do sistema braile de forma prática
-                        e interativa.
+                    <p className="about-description">
+                        O CECODE utiliza tecnologia, fabricação digital e recursos de 
+                        acessibilidade para auxiliar no aprendizado do sistema braile de 
+                        forma prática e interativa.
                     </p>
                 </div>
             </section>
 
             <section className="project-section" id="projeto">
                 <div className="project-content">
-                    <p className="section-label">
-                        O PROJETO
-                    </p>
-
+                    <p className="section-label">O PROJETO</p>
                     <h2>Do texto para o braile.</h2>
-
                     <p>
-                        O sistema recebe um texto, realiza sua conversão
-                        para braile e utiliza um dispositivo físico para
-                        representar as células por meio de acionamento
-                        mecânico.
+                        O sistema recebe um texto, realiza sua conversão para braile e utiliza 
+                        um dispositivo físico para representar as células por meio de acionamento mecânico.
                     </p>
-
-                    <Link
-                        to="/login"
-                        className="project-button"
-                    >
+                    <Link to="/login" className="project-button">
                         Conheça o projeto
                     </Link>
                 </div>
             </section>
 
-            <footer className="footer" id="repository">
+            <footer className="footer">
                 <div className="footer-brand">
-                    <div className="footer-logo">
+                    <div className="footer-logo" aria-hidden="true">
                         <span></span>
                         <span></span>
                         <span></span>
@@ -98,17 +79,12 @@ function Home() {
                         <span></span>
                         <span></span>
                     </div>
-
                     <h3>CECODE</h3>
-
-                    <p>
-                        Ferramenta para auxílio da aprendizagem do braile.
-                    </p>
+                    <p>Ferramenta para auxílio da aprendizagem do braile.</p>
                 </div>
 
                 <div className="footer-column">
                     <h4>Navegação</h4>
-
                     <Link to="/">Home</Link>
                     <a href="#sobre">Sobre</a>
                     <a href="#projeto">Projeto</a>
@@ -116,8 +92,7 @@ function Home() {
 
                 <div className="footer-column">
                     <h4>Projeto</h4>
-
-                    <a href="/repositorio">Repositório</a>
+                    <Link to="/repositorio">Repositório</Link>
                     <a href="#projeto">Documentação</a>
                     <Link to="/login">Login</Link>
                 </div>

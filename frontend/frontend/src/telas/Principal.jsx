@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -34,19 +33,15 @@ function Principal() {
     useEffect(() => {
         async function carregarDados() {
             try {
-                const [dadosHistorico, dadosFavoritos] =
-                    await Promise.all([
-                        listarHistorico(),
-                        listarFavoritos()
-                    ]);
+                const [dadosHistorico, dadosFavoritos] = await Promise.all([
+                    listarHistorico(),
+                    listarFavoritos()
+                ]);
 
                 setHistorico(dadosHistorico);
                 setFavoritos(dadosFavoritos);
             } catch (error) {
-                console.error(
-                    "Erro ao carregar histórico e favoritos:",
-                    error
-                );
+                console.error("Erro ao carregar histórico e favoritos:", error);
             }
 
             try {
@@ -56,10 +51,7 @@ function Principal() {
                     usuario.configuracao?.velocidadeLeitura ?? 1000
                 );
             } catch (error) {
-                console.error(
-                    "Erro ao carregar a configuração de leitura:",
-                    error
-                );
+                console.error("Erro ao carregar a configuração de leitura:", error);
             }
         }
 
@@ -100,28 +92,21 @@ function Principal() {
             velocidade < 100 ||
             velocidade > 5000
         ) {
-            setErro(
-                "A velocidade deve ser um número inteiro entre 100 e 5000 ms."
-            );
+            setErro("A velocidade deve ser um número inteiro entre 100 e 5000 ms.");
             return;
         }
 
         setCarregando(true);
 
         try {
-            const dados = await converterBraile(
-    texto,
-    modo,
-    velocidadeLeitura
-);
+            const dados = await converterBraile(texto, modo, velocidadeLeitura);
 
             setResultado(dados);
 
-            const [dadosHistorico, dadosFavoritos] =
-                await Promise.all([
-                    listarHistorico(),
-                    listarFavoritos()
-                ]);
+            const [dadosHistorico, dadosFavoritos] = await Promise.all([
+                listarHistorico(),
+                listarFavoritos()
+            ]);
 
             setHistorico(dadosHistorico);
             setFavoritos(dadosFavoritos);
@@ -146,12 +131,10 @@ function Principal() {
         try {
             if (favoritoAtual) {
                 await removerFavorito(favoritoAtual.id);
-
                 setFavoritoAtual(null);
 
                 const dadosFavoritos = await listarFavoritos();
                 setFavoritos(dadosFavoritos);
-
                 return;
             }
 
@@ -161,11 +144,7 @@ function Principal() {
             );
 
             setFavoritoAtual(favorito);
-
-            setFavoritos((favoritosAtuais) => [
-                favorito,
-                ...favoritosAtuais
-            ]);
+            setFavoritos((favoritosAtuais) => [favorito, ...favoritosAtuais]);
         } catch (error) {
             setErro(error.message);
         }
@@ -178,7 +157,6 @@ function Principal() {
 
         try {
             const dadosESP = JSON.parse(item.dadosESP);
-
             if (dadosESP?.modo === "manual") {
                 modoHistorico = "manual";
             }
@@ -232,28 +210,24 @@ function Principal() {
                 <Link
                     to="/principal"
                     className="principal-logo"
-                    aria-label="CECODE"
+                    aria-label="CECODE - Página Inicial"
                 >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                    <div aria-hidden="true" className="logo-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
                 </Link>
 
-                <nav className="principal-nav">
+                <nav className="principal-nav" aria-label="Navegação Principal">
                     <Link to="/principal" className="active">
                         Início
                     </Link>
-
-                    <Link to="/historico">
-                        Histórico
-                    </Link>
-
-                    <Link to="/perfil">
-                        Perfil
-                    </Link>
+                    <Link to="/historico">Histórico</Link>
+                    <Link to="/perfil">Perfil</Link>
                 </nav>
 
                 <div className="principal-actions">
@@ -274,20 +248,15 @@ function Principal() {
             <section className="principal-content">
                 <div className="principal-brand">
                     <h1>CECODE</h1>
-
-                    <p>
-                        Ferramenta para auxílio da aprendizagem do braile.
-                    </p>
+                    <p>Ferramenta para auxílio da aprendizagem do braile.</p>
                 </div>
 
-                <div className="principal-tabs">
+                <div className="principal-tabs" role="tablist">
                     <button
                         type="button"
-                        className={
-                            abaAtiva === "traducao"
-                                ? "principal-tab active"
-                                : "principal-tab"
-                        }
+                        role="tab"
+                        aria-selected={abaAtiva === "traducao"}
+                        className={abaAtiva === "traducao" ? "principal-tab active" : "principal-tab"}
                         onClick={() => handleTrocarAba("traducao")}
                     >
                         Tradução
@@ -295,11 +264,9 @@ function Principal() {
 
                     <button
                         type="button"
-                        className={
-                            abaAtiva === "historico"
-                                ? "principal-tab active"
-                                : "principal-tab"
-                        }
+                        role="tab"
+                        aria-selected={abaAtiva === "historico"}
+                        className={abaAtiva === "historico" ? "principal-tab active" : "principal-tab"}
                         onClick={() => handleTrocarAba("historico")}
                     >
                         Histórico
@@ -307,11 +274,9 @@ function Principal() {
 
                     <button
                         type="button"
-                        className={
-                            abaAtiva === "favoritos"
-                                ? "principal-tab active"
-                                : "principal-tab"
-                        }
+                        role="tab"
+                        aria-selected={abaAtiva === "favoritos"}
+                        className={abaAtiva === "favoritos" ? "principal-tab active" : "principal-tab"}
                         onClick={() => handleTrocarAba("favoritos")}
                     >
                         Favoritos
@@ -319,13 +284,10 @@ function Principal() {
                 </div>
 
                 {abaAtiva === "traducao" && (
-                    <section className="converter-card">
+                    <section className="converter-card" role="tabpanel">
                         <div className="converter-header">
                             <div>
-                                <span className="converter-label">
-                                    CONVERSOR
-                                </span>
-
+                                <span className="converter-label">CONVERSOR</span>
                                 <h2>Texto para braile</h2>
                             </div>
 
@@ -335,9 +297,9 @@ function Principal() {
                                         ? "device-status connected"
                                         : "device-status disconnected"
                                 }
+                                aria-live="polite"
                             >
-                                <span></span>
-
+                                <span aria-hidden="true"></span>
                                 {resultado?.envio?.conectado
                                     ? "Dispositivo conectado"
                                     : "Dispositivo desconectado"}
@@ -345,51 +307,30 @@ function Principal() {
                         </div>
 
                         <div className="converter-body">
-                            <label htmlFor="texto">
-                                Texto
-                            </label>
-
+                            <label htmlFor="texto">Texto</label>
                             <textarea
                                 id="texto"
                                 value={texto}
-                                onChange={(event) =>
-                                    setTexto(event.target.value)
-                                }
+                                onChange={(event) => setTexto(event.target.value)}
                                 placeholder="Digite o texto que deseja converter para braile..."
                             />
 
                             <div className="converter-options">
                                 <div className="option-group">
-                                    <label htmlFor="modo">
-                                        Modo de funcionamento
-                                    </label>
-
+                                    <label htmlFor="modo">Modo de funcionamento</label>
                                     <select
                                         id="modo"
                                         value={modo}
-                                        onChange={(event) =>
-                                            setModo(event.target.value)
-                                        }
+                                        onChange={(event) => setModo(event.target.value)}
                                     >
-                                        <option value="">
-                                            Selecione um modo
-                                        </option>
-
-                                        <option value="automatico">
-                                            Automático
-                                        </option>
-
-                                        <option value="manual">
-                                            Manual
-                                        </option>
+                                        <option value="">Selecione um modo</option>
+                                        <option value="automatico">Automático</option>
+                                        <option value="manual">Manual</option>
                                     </select>
                                 </div>
 
                                 <div className="option-group">
-                                    <label htmlFor="velocidade">
-                                        Velocidade de leitura (ms)
-                                    </label>
-
+                                    <label htmlFor="velocidade">Velocidade de leitura (ms)</label>
                                     <input
                                         id="velocidade"
                                         type="number"
@@ -397,17 +338,14 @@ function Principal() {
                                         max="5000"
                                         step="100"
                                         value={velocidadeLeitura}
-                                        onChange={(event) =>
-                                            setVelocidadeLeitura(
-                                                event.target.value
-                                            )
-                                        }
-                                    /> 
+                                        onChange={(event) => setVelocidadeLeitura(event.target.value)}
+                                    />
                                 </div>
                             </div>
 
+                            {/* Alerta acessível de erro */}
                             {erro && (
-                                <p className="converter-error">
+                                <p className="converter-error" role="alert" aria-live="assertive">
                                     {erro}
                                 </p>
                             )}
@@ -418,65 +356,40 @@ function Principal() {
                                 onClick={handleConverter}
                                 disabled={carregando}
                             >
-                                {carregando
-                                    ? "Convertendo..."
-                                    : "Converter e enviar"}
+                                {carregando ? "Convertendo..." : "Converter e enviar"}
                             </button>
 
+                            {/* Resultado Acessível */}
                             {resultado && (
-                                <div className="converter-result">
+                                <div className="converter-result" aria-live="polite">
                                     <div className="converter-result-header">
                                         <div>
-                                            <span className="converter-label">
-                                                RESULTADO
-                                            </span>
-
-                                            <h3>
-                                                Conversão realizada com sucesso
-                                            </h3>
+                                            <span className="converter-label">RESULTADO</span>
+                                            <h3>Conversão realizada com sucesso</h3>
                                         </div>
 
                                         <button
                                             type="button"
-                                            className={
-                                                favoritoAtual
-                                                    ? "favorite-button active"
-                                                    : "favorite-button"
-                                            }
+                                            className={favoritoAtual ? "favorite-button active" : "favorite-button"}
                                             onClick={handleFavoritar}
-                                            aria-label={
-                                                favoritoAtual
-                                                    ? "Remover dos favoritos"
-                                                    : "Adicionar aos favoritos"
-                                            }
+                                            aria-label={favoritoAtual ? "Remover dos favoritos" : "Adicionar aos favoritos"}
                                         >
                                             {favoritoAtual ? "♥" : "♡"}
                                         </button>
                                     </div>
 
                                     {Array.isArray(resultado.dadosESP) && (
-                                        <div className="result-cells">
-                                            {resultado.dadosESP.map(
-                                                (celula, index) => (
-                                                    <div
-                                                        className="result-cell"
-                                                        key={index}
-                                                    >
-                                                        {celula.map(
-                                                            (ponto, pontoIndex) => (
-                                                                <span
-                                                                    key={pontoIndex}
-                                                                    className={
-                                                                        ponto
-                                                                            ? "braile-point active"
-                                                                            : "braile-point"
-                                                                    }
-                                                                />
-                                                            )
-                                                        )}
-                                                    </div>
-                                                )
-                                            )}
+                                        <div className="result-cells" aria-hidden="true">
+                                            {resultado.dadosESP.map((celula, index) => (
+                                                <div className="result-cell" key={index}>
+                                                    {celula.map((ponto, pontoIndex) => (
+                                                        <span
+                                                            key={pontoIndex}
+                                                            className={ponto ? "braile-point active" : "braile-point"}
+                                                        />
+                                                    ))}
+                                                </div>
+                                            ))}
                                         </div>
                                     )}
 
@@ -490,35 +403,24 @@ function Principal() {
                 )}
 
                 {abaAtiva === "historico" && (
-                    <section className="principal-tab-card">
+                    <section className="principal-tab-card" role="tabpanel">
                         <div className="principal-tab-card-header">
                             <div>
-                                <span className="converter-label">
-                                    HISTÓRICO
-                                </span>
-
+                                <span className="converter-label">HISTÓRICO</span>
                                 <h2>Conversões recentes</h2>
                             </div>
 
-                            <Link
-                                to="/historico"
-                                className="principal-tab-card-link"
-                            >
+                            <Link to="/historico" className="principal-tab-card-link">
                                 Ver histórico completo
                             </Link>
                         </div>
 
                         <div className="principal-history-list">
                             {historico.length === 0 ? (
-                                <p>
-                                    Nenhuma conversão realizada ainda.
-                                </p>
+                                <p>Nenhuma conversão realizada ainda.</p>
                             ) : (
                                 historico.slice(0, 5).map((item) => (
-                                    <div
-                                        className="principal-history-item"
-                                        key={item.id}
-                                    >
+                                    <div className="principal-history-item" key={item.id}>
                                         <div>
                                             <h3>{item.textoOriginal}</h3>
                                             <span>Conversão realizada</span>
@@ -538,13 +440,10 @@ function Principal() {
                 )}
 
                 {abaAtiva === "favoritos" && (
-                    <section className="principal-tab-card">
+                    <section className="principal-tab-card" role="tabpanel">
                         <div className="principal-tab-card-header">
                             <div>
-                                <span className="converter-label">
-                                    FAVORITOS
-                                </span>
-
+                                <span className="converter-label">FAVORITOS</span>
                                 <h2>Textos favoritos</h2>
                             </div>
                         </div>
@@ -554,10 +453,7 @@ function Principal() {
                                 <p>Nenhum texto favorito ainda.</p>
                             ) : (
                                 favoritos.map((favorito) => (
-                                    <div
-                                        className="principal-history-item"
-                                        key={favorito.id}
-                                    >
+                                    <div className="principal-history-item" key={favorito.id}>
                                         <div>
                                             <h3>{favorito.titulo}</h3>
                                             <span>{favorito.texto}</span>
@@ -566,20 +462,14 @@ function Principal() {
                                         <div className="favorite-actions">
                                             <button
                                                 type="button"
-                                                onClick={() =>
-                                                    handleUsarFavorito(favorito)
-                                                }
+                                                onClick={() => handleUsarFavorito(favorito)}
                                             >
                                                 Usar texto
                                             </button>
 
                                             <button
                                                 type="button"
-                                                onClick={() =>
-                                                    handleRemoverFavorito(
-                                                        favorito.id
-                                                    )
-                                                }
+                                                onClick={() => handleRemoverFavorito(favorito.id)}
                                             >
                                                 Remover
                                             </button>
@@ -595,7 +485,7 @@ function Principal() {
             <footer className="principal-footer">
                 <div className="principal-footer-main">
                     <div className="principal-footer-brand">
-                        <div className="principal-footer-logo">
+                        <div className="principal-footer-logo" aria-hidden="true">
                             <span></span>
                             <span></span>
                             <span></span>
@@ -605,15 +495,11 @@ function Principal() {
                         </div>
 
                         <h3>CECODE</h3>
-
-                        <p>
-                            Ferramenta para auxílio da aprendizagem do braile.
-                        </p>
+                        <p>Ferramenta para auxílio da aprendizagem do braile.</p>
                     </div>
 
                     <div className="principal-footer-column">
                         <h4>Navegação</h4>
-
                         <Link to="/principal">Início</Link>
                         <Link to="/historico">Histórico</Link>
                         <Link to="/perfil">Perfil</Link>
@@ -621,9 +507,8 @@ function Principal() {
 
                     <div className="principal-footer-column">
                         <h4>Projeto</h4>
-
                         <Link to="/">Sobre o CECODE</Link>
-                        <a href="#repositor">Repositório</a>
+                        <Link to="/repositorio">Repositório</Link>
                     </div>
                 </div>
 

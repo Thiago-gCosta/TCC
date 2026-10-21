@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -8,17 +7,8 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum TipoUsuario {
+enum PerfilVisao {
   COMPLETA
-  PARCIAL
-  AUXILIAR
-  NONE
-}
-
-enum Tema {
-  CLARO
-  ESCURO
-  SISTEMA
   PARCIAL
   AUXILIAR
 }
@@ -30,53 +20,54 @@ enum TipoConversao {
 }
 
 model Usuario {
-  id             String          @id @default(uuid())
-  nome           String
-  email          String          @unique
-  senha          String
-  tipoUsuario    TipoUsuario
-  descricao      String?         @db.VarChar(500)
-  ativo          Boolean         @default(true)
-  dataCadastro   DateTime        @default(now())
-  atualizadoEm   DateTime        @updatedAt
-  ultimoAcesso   DateTime?
-  historicos     Historico[]
-  favoritos      Favorito[]
-  configuracao   Configuracao?
+  id           String        @id @default(uuid())
+  nome         String
+  email        String        @unique
+  senha        String
+  descricao    String?       @db.VarChar(500)
+  ativo        Boolean       @default(true)
+  dataCadastro DateTime      @default(now())
+  atualizadoEm DateTime      @updatedAt
+  ultimoAcesso DateTime?
+  historicos   Historico[]
+  favoritos    Favorito[]
+  configuracao Configuracao?
 
   @@map("usuarios")
 }
 
 model Historico {
-  id             String          @id @default(uuid())
-  textoOriginal  String          @db.Text
-  tipoConversao  TipoConversao   @default(TEXTO)
-  dadosESP       String?         @db.LongText
-  dataConversao  DateTime        @default(now())
-  usuarioId      String
-  usuario        Usuario         @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  id            String        @id @default(uuid())
+  textoOriginal String        @db.Text
+  tipoConversao TipoConversao @default(TEXTO)
+  dadosESP      String?       @db.LongText
+  dataConversao DateTime      @default(now())
+  usuarioId     String
+  usuario       Usuario       @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
 
+  @@index([usuarioId])
   @@map("historicos")
 }
 
 model Favorito {
-  id             String      @id @default(uuid())
-  titulo         String
-  texto          String      @db.Text
-  ordem          Int?
-  dataCriacao    DateTime    @default(now())
-  usuarioId      String
-  usuario        Usuario     @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  id          String   @id @default(uuid())
+  titulo      String
+  texto       String   @db.Text
+  ordem       Int?
+  dataCriacao DateTime @default(now())
+  usuarioId   String
+  usuario     Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
 
+  @@index([usuarioId])
   @@map("favoritos")
 }
 
 model Configuracao {
-  id                 String    @id @default(uuid())
-  velocidadeLeitura  Int       @default(1000)
-  tema               Tema      @default(SISTEMA)
-  usuarioId          String    @unique
-  usuario            Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  id                String      @id @default(uuid())
+  velocidadeLeitura Int         @default(1000)
+  perfilVisao       PerfilVisao @default(COMPLETA)
+  usuarioId         String      @unique
+  usuario           Usuario     @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
 
   @@map("configuracoes")
 }

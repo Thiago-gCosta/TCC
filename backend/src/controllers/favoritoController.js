@@ -1,4 +1,5 @@
 const favoritoService = require("../services/favoritoService");
+const AppError = require("../errors/AppError");
 
 class FavoritoController {
     async criar(req, res, next) {
@@ -6,9 +7,7 @@ class FavoritoController {
             const { titulo, texto } = req.body;
 
             if (!texto || !texto.trim()) {
-                return res.status(400).json({
-                    message: "O texto do favorito não pode estar vazio."
-                });
+                throw new AppError("O texto do favorito não pode estar vazio.", 400);
             }
 
             const favorito = await favoritoService.criar(
@@ -25,10 +24,7 @@ class FavoritoController {
 
     async listar(req, res, next) {
         try {
-            const favoritos = await favoritoService.listar(
-                req.user.id
-            );
-
+            const favoritos = await favoritoService.listar(req.user.id);
             return res.status(200).json(favoritos);
         } catch (error) {
             next(error);
@@ -43,9 +39,7 @@ class FavoritoController {
             );
 
             if (!favorito) {
-                return res.status(404).json({
-                    message: "Favorito não encontrado."
-                });
+                throw new AppError("Favorito não encontrado.", 404);
             }
 
             return res.status(200).json(favorito);
@@ -62,9 +56,7 @@ class FavoritoController {
             );
 
             if (resultado.count === 0) {
-                return res.status(404).json({
-                    message: "Favorito não encontrado."
-                });
+                throw new AppError("Favorito não encontrado.", 404);
             }
 
             return res.status(200).json({

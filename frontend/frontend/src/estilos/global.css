@@ -18,7 +18,12 @@ body,
 #root {
     margin: 0;
     padding: 0;
-    min-height: 100%;
+    min-height: 100vh;
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
 }
 
 body {
@@ -37,8 +42,11 @@ select {
 
 .principal-page,
 .historico-favoritos-page,
-.perfil-page {
+.perfil-page,
+.repositorio-page {
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background: var(--cor-fundo);
     color: var(--cor-texto);
 }
@@ -176,7 +184,9 @@ select {
 
 .principal-content,
 .historico-favoritos-content,
-.perfil-content {
+.perfil-content,
+.repositorio-conteudo {
+    flex: 1;
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
@@ -226,6 +236,7 @@ select {
 .principal-footer,
 .historico-favoritos-footer,
 .perfil-footer {
+    margin-top: auto;
     position: relative;
     z-index: 2;
     background: var(--cor-azul-escuro);
@@ -412,34 +423,41 @@ select {
         gap: 8px;
     }
 }
+
 /* Acessibilidade - perfil PARCIAL */
 
 body.acessibilidade-parcial {
-    --cor-fundo: #FFFFFF;
+    --cor-fundo: #000000;
     --cor-azul: #000000;
     --cor-azul-escuro: #000000;
-    --cor-texto: #000000;
-    --cor-texto-secundario: #000000;
-    --cor-borda: #000000;
-    --cor-aba: #FFFFFF;
-    --cor-aba-hover: #E6E6E6;
+    --cor-texto: #FFFFFF;
+    --cor-texto-secundario: #FFFFFF;
+    --cor-borda: #FFFFFF;
+    --cor-aba: #000000;
+    --cor-aba-hover: #1A1A1A;
 
-    background: #FFFFFF;
-    color: #000000;
+    background: #000000 !important;
+    color: #FFFFFF !important;
     font-size: 18px;
+}
+
+body.acessibilidade-parcial #root,
+body.acessibilidade-parcial main {
+    background: #000000 !important;
+    color: #FFFFFF !important;
 }
 
 /* Foco */
 
 body.acessibilidade-parcial :focus-visible {
-    outline: 4px solid #000000;
+    outline: 4px solid #FFFF00 !important;
     outline-offset: 4px;
 }
 
 /* Links */
 
 body.acessibilidade-parcial a {
-    color: #000000;
+    color: #FFFF00 !important;
     font-weight: 600;
     text-decoration: underline;
     text-decoration-thickness: 2px;
@@ -448,8 +466,8 @@ body.acessibilidade-parcial a {
 
 body.acessibilidade-parcial a:hover {
     opacity: 1;
-    background: #000000;
-    color: #FFFFFF;
+    background: #FFFF00 !important;
+    color: #000000 !important;
 }
 
 /* Botões */
@@ -457,17 +475,17 @@ body.acessibilidade-parcial a:hover {
 body.acessibilidade-parcial button {
     min-height: 52px;
     padding: 12px 20px;
-    border: 3px solid #000000;
-    background: #FFFFFF;
-    color: #000000;
+    border: 3px solid #FFFFFF !important;
+    background: #000000 !important;
+    color: #FFFFFF !important;
     font-size: 18px;
     font-weight: 700;
     cursor: pointer;
 }
 
 body.acessibilidade-parcial button:hover {
-    background: #000000;
-    color: #FFFFFF;
+    background: #FFFFFF !important;
+    color: #000000 !important;
     opacity: 1;
     transform: none;
 }
@@ -477,9 +495,9 @@ body.acessibilidade-parcial button:hover {
 body.acessibilidade-parcial input,
 body.acessibilidade-parcial textarea,
 body.acessibilidade-parcial select {
-    border: 3px solid #000000;
-    background: #FFFFFF;
-    color: #000000;
+    border: 3px solid #FFFFFF !important;
+    background: #000000 !important;
+    color: #FFFFFF !important;
     font-size: 18px;
 }
 
@@ -501,14 +519,14 @@ body.acessibilidade-parcial select {
 
 body.acessibilidade-parcial input::placeholder,
 body.acessibilidade-parcial textarea::placeholder {
-    color: #333333;
+    color: #CCCCCC;
     opacity: 1;
 }
 
 body.acessibilidade-parcial input:focus,
 body.acessibilidade-parcial textarea:focus,
 body.acessibilidade-parcial select:focus {
-    border-color: #000000;
+    border-color: #FFFF00 !important;
     box-shadow: none;
 }
 
@@ -516,9 +534,10 @@ body.acessibilidade-parcial select:focus {
 
 body.acessibilidade-parcial .principal-page,
 body.acessibilidade-parcial .historico-favoritos-page,
-body.acessibilidade-parcial .perfil-page {
-    background: #FFFFFF;
-    color: #000000;
+body.acessibilidade-parcial .perfil-page,
+body.acessibilidade-parcial .repositorio-page {
+    background: #000000 !important;
+    color: #FFFFFF !important;
 }
 
 /* Navbar */
@@ -532,7 +551,7 @@ body.acessibilidade-parcial .perfil-nav {
 body.acessibilidade-parcial .principal-nav a,
 body.acessibilidade-parcial .historico-favoritos-nav a,
 body.acessibilidade-parcial .perfil-nav a {
-    color: #000000;
+    color: #FFFFFF !important;
     font-size: 18px;
     font-weight: 700;
     text-decoration: underline;
@@ -542,8 +561,8 @@ body.acessibilidade-parcial .perfil-nav a {
 body.acessibilidade-parcial .principal-nav a:hover,
 body.acessibilidade-parcial .historico-favoritos-nav a:hover,
 body.acessibilidade-parcial .perfil-nav a:hover {
-    background: #000000;
-    color: #FFFFFF;
+    background: #FFFFFF !important;
+    color: #000000 !important;
     opacity: 1;
 }
 
@@ -559,7 +578,7 @@ body.acessibilidade-parcial .perfil-nav a.active {
 body.acessibilidade-parcial .principal-logo span,
 body.acessibilidade-parcial .historico-favoritos-logo span,
 body.acessibilidade-parcial .perfil-logo span {
-    background: #000000;
+    background: #FFFFFF !important;
 }
 
 /* Ações da navbar */
@@ -578,7 +597,7 @@ body.acessibilidade-parcial .historico-favoritos-menu,
 body.acessibilidade-parcial .perfil-menu {
     min-height: 54px;
     padding: 12px 21px;
-    border: 3px solid #000000;
+    border: 3px solid #FFFFFF !important;
     border-radius: 7px;
     font-size: 18px;
     font-weight: 800;
@@ -590,30 +609,30 @@ body.acessibilidade-parcial .perfil-menu {
 body.acessibilidade-parcial .principal-logout,
 body.acessibilidade-parcial .historico-favoritos-logout,
 body.acessibilidade-parcial .perfil-logout {
-    background: #FFFFFF;
-    color: #000000;
+    background: #000000 !important;
+    color: #FFFFFF !important;
 }
 
 body.acessibilidade-parcial .principal-menu,
 body.acessibilidade-parcial .historico-favoritos-menu,
 body.acessibilidade-parcial .perfil-menu {
-    background: #000000;
-    color: #FFFFFF;
+    background: #FFFFFF !important;
+    color: #000000 !important;
 }
 
 body.acessibilidade-parcial .principal-logout:hover,
 body.acessibilidade-parcial .historico-favoritos-logout:hover,
 body.acessibilidade-parcial .perfil-logout:hover {
-    background: #000000;
-    color: #FFFFFF;
+    background: #FFFFFF !important;
+    color: #000000 !important;
     opacity: 1;
 }
 
 body.acessibilidade-parcial .principal-menu:hover,
 body.acessibilidade-parcial .historico-favoritos-menu:hover,
 body.acessibilidade-parcial .perfil-menu:hover {
-    background: #FFFFFF;
-    color: #000000;
+    background: #000000 !important;
+    color: #FFFFFF !important;
     opacity: 1;
 }
 
@@ -622,7 +641,7 @@ body.acessibilidade-parcial .perfil-menu:hover {
 body.acessibilidade-parcial .principal-brand h1,
 body.acessibilidade-parcial .historico-favoritos-brand h1,
 body.acessibilidade-parcial .perfil-brand h1 {
-    color: #000000;
+    color: #FFFFFF !important;
     font-size: 64px;
     font-weight: 900;
     text-shadow: none;
@@ -632,7 +651,7 @@ body.acessibilidade-parcial .principal-brand p,
 body.acessibilidade-parcial .historico-favoritos-brand p,
 body.acessibilidade-parcial .perfil-brand p {
     margin-top: 12px;
-    color: #000000;
+    color: #FFFFFF !important;
     font-size: 18px;
     font-weight: 600;
 }
@@ -642,10 +661,15 @@ body.acessibilidade-parcial .perfil-brand p {
 body.acessibilidade-parcial .principal-tab-card,
 body.acessibilidade-parcial .historico-favoritos-card,
 body.acessibilidade-parcial .perfil-card,
-body.acessibilidade-parcial .converter-card {
-    background: #000000;
-    border: 3px solid #000000;
-    box-shadow: none;
+body.acessibilidade-parcial .converter-card,
+body.acessibilidade-parcial .repositorio-apresentacao-azul,
+body.acessibilidade-parcial .repositorio-bloco-azul,
+body.acessibilidade-parcial .repositorio-apresentacao-cinza,
+body.acessibilidade-parcial .repositorio-bloco-cinza {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    border: 3px solid #FFFFFF !important;
+    box-shadow: none !important;
 }
 
 /* Abas */
@@ -659,11 +683,11 @@ body.acessibilidade-parcial .principal-tab,
 body.acessibilidade-parcial .historico-favoritos-tab {
     min-height: 52px;
     padding: 13px 21px;
-    border: 3px solid #000000;
+    border: 3px solid #FFFFFF !important;
     border-bottom: none;
     border-radius: 8px 8px 0 0;
-    background: #FFFFFF;
-    color: #000000;
+    background: #000000 !important;
+    color: #FFFFFF !important;
     font-family: inherit;
     font-size: 18px;
     font-weight: 800;
@@ -672,16 +696,15 @@ body.acessibilidade-parcial .historico-favoritos-tab {
 
 body.acessibilidade-parcial .principal-tab:hover,
 body.acessibilidade-parcial .historico-favoritos-tab:hover {
-    background: #000000;
-    color: #FFFFFF;
+    background: #FFFFFF !important;
+    color: #000000 !important;
 }
 
 body.acessibilidade-parcial .principal-tab.active,
 body.acessibilidade-parcial .historico-favoritos-tab.active {
-    background: #000000;
-    color: #FFFFFF;
-    border-color: #000000;
-    border-bottom: 3px solid #000000;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #FFFFFF !important;
 }
 
 /* Conteúdo do conversor */
@@ -700,12 +723,13 @@ body.acessibilidade-parcial .historico-favoritos-card-header h2,
 body.acessibilidade-parcial .perfil-card-header h2 {
     font-size: 30px;
     font-weight: 800;
+    color: #FFFFFF !important;
 }
 
 body.acessibilidade-parcial .converter-label,
 body.acessibilidade-parcial .historico-favoritos-label,
 body.acessibilidade-parcial .perfil-label {
-    color: #FFFFFF;
+    color: #FFFFFF !important;
     font-size: 14px;
     font-weight: 800;
 }
@@ -713,7 +737,7 @@ body.acessibilidade-parcial .perfil-label {
 body.acessibilidade-parcial .converter-body > label,
 body.acessibilidade-parcial .option-group label {
     margin-bottom: 10px;
-    color: #FFFFFF;
+    color: #FFFFFF !important;
     font-size: 18px;
     font-weight: 800;
 }
@@ -722,9 +746,9 @@ body.acessibilidade-parcial .option-group label {
 
 body.acessibilidade-parcial .device-status {
     padding: 10px 15px;
-    border: 3px solid #FFFFFF;
-    background: #000000;
-    color: #FFFFFF;
+    border: 3px solid #FFFFFF !important;
+    background: #000000 !important;
+    color: #FFFFFF !important;
     font-size: 16px;
     font-weight: 700;
 }
@@ -732,7 +756,7 @@ body.acessibilidade-parcial .device-status {
 body.acessibilidade-parcial .device-status span {
     width: 11px;
     height: 11px;
-    border: 2px solid #FFFFFF;
+    border: 2px solid #FFFFFF !important;
 }
 
 /* Botão converter */
@@ -740,16 +764,16 @@ body.acessibilidade-parcial .device-status span {
 body.acessibilidade-parcial .converter-button {
     min-height: 62px;
     margin-top: 28px;
-    border: 3px solid #FFFFFF;
-    background: #000000;
-    color: #FFFFFF;
+    border: 3px solid #FFFFFF !important;
+    background: #000000 !important;
+    color: #FFFFFF !important;
     font-size: 19px;
     font-weight: 900;
 }
 
 body.acessibilidade-parcial .converter-button:hover {
-    background: #FFFFFF;
-    color: #000000;
+    background: #FFFFFF !important;
+    color: #000000 !important;
     opacity: 1;
     transform: none;
 }
@@ -764,11 +788,13 @@ body.acessibilidade-parcial .converter-result {
 body.acessibilidade-parcial .converter-result h3 {
     font-size: 21px;
     font-weight: 800;
+    color: #FFFFFF !important;
 }
 
 body.acessibilidade-parcial .result-message {
     font-size: 16px;
     line-height: 1.6;
+    color: #FFFFFF !important;
 }
 
 /* Botão de favorito */
@@ -777,15 +803,15 @@ body.acessibilidade-parcial .favorite-button {
     min-width: 56px;
     min-height: 56px;
     padding: 6px 13px;
-    border: 3px solid #FFFFFF;
-    background: #000000;
-    color: #FFFFFF;
+    border: 3px solid #FFFFFF !important;
+    background: #000000 !important;
+    color: #FFFFFF !important;
     font-size: 34px;
 }
 
 body.acessibilidade-parcial .favorite-button:hover {
-    background: #FFFFFF;
-    color: #000000;
+    background: #FFFFFF !important;
+    color: #000000 !important;
     transform: none;
 }
 
@@ -801,19 +827,19 @@ body.acessibilidade-parcial .principal-history-item,
 body.acessibilidade-parcial .historico-favoritos-item {
     min-height: 82px;
     padding: 20px 0;
-    border-bottom-color: #FFFFFF;
+    border-bottom-color: #FFFFFF !important;
 }
 
 body.acessibilidade-parcial .principal-history-item h3,
 body.acessibilidade-parcial .historico-favoritos-item-content h3 {
-    color: #FFFFFF;
+    color: #FFFFFF !important;
     font-size: 18px;
     font-weight: 700;
 }
 
 body.acessibilidade-parcial .principal-history-item span,
 body.acessibilidade-parcial .historico-favoritos-item-content span {
-    color: #FFFFFF;
+    color: #FFFFFF !important;
     font-size: 16px;
     line-height: 1.6;
 }
@@ -823,9 +849,9 @@ body.acessibilidade-parcial .historico-favoritos-item > button,
 body.acessibilidade-parcial .historico-favoritos-item-actions button {
     min-height: 52px;
     padding: 11px 18px;
-    border: 3px solid #FFFFFF;
-    background: #000000;
-    color: #FFFFFF;
+    border: 3px solid #FFFFFF !important;
+    background: #000000 !important;
+    color: #FFFFFF !important;
     font-family: inherit;
     font-size: 16px;
     font-weight: 700;
@@ -834,8 +860,8 @@ body.acessibilidade-parcial .historico-favoritos-item-actions button {
 body.acessibilidade-parcial .principal-history-item button:hover,
 body.acessibilidade-parcial .historico-favoritos-item > button:hover,
 body.acessibilidade-parcial .historico-favoritos-item-actions button:hover {
-    background: #FFFFFF;
-    color: #000000;
+    background: #FFFFFF !important;
+    color: #000000 !important;
     transform: none;
 }
 
@@ -850,12 +876,12 @@ body.acessibilidade-parcial .historico-paginacao {
 body.acessibilidade-parcial .historico-pagina {
     width: 18px;
     height: 18px;
-    border: 3px solid #000000;
-    background: #FFFFFF;
+    border: 3px solid #FFFFFF !important;
+    background: #000000 !important;
 }
 
 body.acessibilidade-parcial .historico-pagina.active {
-    background: #000000;
+    background: #FFFFFF !important;
 }
 
 /* Perfil */
@@ -875,13 +901,13 @@ body.acessibilidade-parcial .perfil-info-item {
 
 body.acessibilidade-parcial .perfil-info-item span,
 body.acessibilidade-parcial .perfil-config-item p {
-    color: #FFFFFF;
+    color: #FFFFFF !important;
     font-size: 16px;
 }
 
 body.acessibilidade-parcial .perfil-info-item strong,
 body.acessibilidade-parcial .perfil-config-item h3 {
-    color: #FFFFFF;
+    color: #FFFFFF !important;
     font-size: 18px;
     font-weight: 700;
 }
@@ -897,7 +923,7 @@ body.acessibilidade-parcial .perfil-config-item {
 
 body.acessibilidade-parcial .perfil-config-item > span {
     padding: 10px 15px;
-    border: 3px solid #FFFFFF;
+    border: 3px solid #FFFFFF !important;
     font-size: 16px;
     font-weight: 700;
 }
@@ -907,14 +933,15 @@ body.acessibilidade-parcial .perfil-config-item > span {
 body.acessibilidade-parcial .principal-footer,
 body.acessibilidade-parcial .historico-favoritos-footer,
 body.acessibilidade-parcial .perfil-footer {
-    background: #000000;
-    color: #FFFFFF;
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    border-top: 3px solid #FFFFFF !important;
 }
 
 body.acessibilidade-parcial .principal-footer-column a,
 body.acessibilidade-parcial .historico-favoritos-footer-column a,
 body.acessibilidade-parcial .perfil-footer-column a {
-    color: #FFFFFF;
+    color: #FFFFFF !important;
     font-size: 16px;
     font-weight: 700;
 }
@@ -922,32 +949,33 @@ body.acessibilidade-parcial .perfil-footer-column a {
 body.acessibilidade-parcial .principal-footer-column a:hover,
 body.acessibilidade-parcial .historico-favoritos-footer-column a:hover,
 body.acessibilidade-parcial .perfil-footer-column a:hover {
-    background: #FFFFFF;
-    color: #000000;
+    background: #FFFFFF !important;
+    color: #000000 !important;
 }
 
 body.acessibilidade-parcial .principal-footer-brand p,
 body.acessibilidade-parcial .historico-favoritos-footer-brand p,
 body.acessibilidade-parcial .perfil-footer-brand p {
-    color: #FFFFFF;
+    color: #FFFFFF !important;
     font-size: 15px;
 }
 
 body.acessibilidade-parcial .principal-footer-bottom,
 body.acessibilidade-parcial .historico-favoritos-footer-bottom,
 body.acessibilidade-parcial .perfil-footer-bottom {
-    border-top-color: #FFFFFF;
-    color: #FFFFFF;
+    border-top-color: #FFFFFF !important;
+    color: #FFFFFF !important;
 }
 
 /* Home */
 
 body.acessibilidade-parcial .navbar {
-    background: #FFFFFF;
+    background: #000000 !important;
+    border-bottom: 2px solid #FFFFFF !important;
 }
 
 body.acessibilidade-parcial .logo span {
-    background: #000000;
+    background: #FFFFFF !important;
 }
 
 body.acessibilidade-parcial .nav-links {
@@ -955,7 +983,7 @@ body.acessibilidade-parcial .nav-links {
 }
 
 body.acessibilidade-parcial .nav-links a {
-    color: #000000;
+    color: #FFFFFF !important;
     font-size: 18px;
     font-weight: 700;
     text-decoration: underline;
@@ -964,103 +992,103 @@ body.acessibilidade-parcial .nav-links a {
 body.acessibilidade-parcial .login-button {
     min-height: 54px;
     padding: 12px 21px;
-    border: 3px solid #000000;
-    background: #000000;
-    color: #FFFFFF;
+    border: 3px solid #FFFFFF !important;
+    background: #000000 !important;
+    color: #FFFFFF !important;
     font-size: 18px;
     font-weight: 800;
 }
 
 body.acessibilidade-parcial .login-button:hover {
-    background: #FFFFFF;
-    color: #000000;
+    background: #FFFFFF !important;
+    color: #000000 !important;
     opacity: 1;
     transform: none;
 }
 
 body.acessibilidade-parcial .hero,
 body.acessibilidade-parcial .project-section {
-    background: #FFFFFF;
-    color: #000000;
+    background: #000000 !important;
+    color: #FFFFFF !important;
 }
 
 body.acessibilidade-parcial .hero-label,
 body.acessibilidade-parcial .project-content .section-label {
-    color: #000000;
+    color: #FFFFFF !important;
     font-size: 16px;
     font-weight: 800;
 }
 
 body.acessibilidade-parcial .hero h1,
 body.acessibilidade-parcial .project-content h2 {
-    color: #000000;
+    color: #FFFFFF !important;
     font-weight: 900;
 }
 
 body.acessibilidade-parcial .hero-subtitle,
 body.acessibilidade-parcial .project-content > p {
-    color: #000000;
+    color: #FFFFFF !important;
     font-size: 18px;
     font-weight: 600;
 }
 
 body.acessibilidade-parcial .device-scroll::before {
-    background: #000000;
-    border: 3px solid #000000;
+    background: #000000 !important;
+    border: 3px solid #FFFFFF !important;
 }
 
 body.acessibilidade-parcial .about-section {
-    background: #000000;
-    color: #FFFFFF;
+    background: #000000 !important;
+    color: #FFFFFF !important;
 }
 
 body.acessibilidade-parcial .about-content h2,
 body.acessibilidade-parcial .about-content > p:last-child {
-    color: #FFFFFF;
+    color: #FFFFFF !important;
 }
 
 body.acessibilidade-parcial .project-button {
     min-height: 54px;
     padding: 12px 22px;
-    border: 3px solid #000000;
-    background: #000000;
-    color: #FFFFFF;
+    border: 3px solid #FFFFFF !important;
+    background: #000000 !important;
+    color: #FFFFFF !important;
     font-size: 18px;
     font-weight: 800;
     text-decoration: none;
 }
 
 body.acessibilidade-parcial .project-button:hover {
-    background: #FFFFFF;
-    color: #000000;
+    background: #FFFFFF !important;
+    color: #000000 !important;
     opacity: 1;
 }
 
 body.acessibilidade-parcial .footer {
-    background: #000000;
-    color: #FFFFFF;
+    background: #000000 !important;
+    color: #FFFFFF !important;
 }
 
 body.acessibilidade-parcial .footer-column a {
-    color: #FFFFFF;
+    color: #FFFFFF !important;
     font-size: 16px;
     font-weight: 700;
     text-decoration: underline;
 }
 
 body.acessibilidade-parcial .footer-column a:hover {
-    background: #FFFFFF;
-    color: #000000;
+    background: #FFFFFF !important;
+    color: #000000 !important;
 }
 
 body.acessibilidade-parcial .footer-brand p {
-    color: #FFFFFF;
+    color: #FFFFFF !important;
     font-size: 15px;
 }
 
 body.acessibilidade-parcial .footer-bottom {
-    border-top-color: #FFFFFF;
-    color: #FFFFFF;
+    border-top-color: #FFFFFF !important;
+    color: #FFFFFF !important;
 }
 
 /* Redução de elementos decorativos */
@@ -1072,8 +1100,8 @@ body.acessibilidade-parcial .converter-card,
 body.acessibilidade-parcial .principal-brand h1,
 body.acessibilidade-parcial .historico-favoritos-brand h1,
 body.acessibilidade-parcial .perfil-brand h1 {
-    box-shadow: none;
-    text-shadow: none;
+    box-shadow: none !important;
+    text-shadow: none !important;
 }
 
 /* Telas menores */
@@ -1152,4 +1180,86 @@ body.acessibilidade-parcial .perfil-brand h1 {
         padding-left: 22px;
         padding-right: 22px;
     }
+}
+
+/* ==========================================
+   PADRÃO GLOBAL ÚNICO DA LOGO CECODE
+   ========================================== */
+
+/* Matriz de 6 pontos (2 colunas x 3 linhas) */
+.logo,
+.logo-dots,
+.principal-logo,
+.footer-logo,
+.principal-footer-logo,
+.historico-favoritos-footer-logo,
+.perfil-footer-logo {
+    display: grid !important;
+    grid-template-columns: repeat(2, 10px) !important;
+    grid-template-rows: repeat(3, 10px) !important;
+    gap: 5px !important;
+    width: 25px !important;
+    height: 40px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Garante que divs internas não afetem a grade */
+.logo-dots {
+    display: contents !important;
+}
+
+/* Formato circular dos pontos */
+.logo span,
+.logo-dots span,
+.principal-logo span,
+.footer-logo span,
+.principal-footer-logo span,
+.historico-favoritos-footer-logo span,
+.perfil-footer-logo span {
+    width: 10px !important;
+    height: 10px !important;
+    border-radius: 50% !important;
+    display: block !important;
+}
+
+/* --- CORES DE MODO NORMAL --- */
+
+/* Logos na Navbar (Azul) */
+.principal-logo span,
+.logo span,
+.logo-dots span {
+    background-color: var(--cor-azul);
+}
+
+/* Logos no Rodapé (Branco para contrastar com o fundo azul escuro) */
+.footer-logo span,
+.principal-footer-logo span,
+.historico-favoritos-footer-logo span,
+.perfil-footer-logo span {
+    background-color: #FFFFFF !important;
+}
+
+/* --- CORES NO MODO ALTO CONTRASTE (PARCIAL) --- */
+
+/* Todas as logos ficam brancas no fundo preto */
+body.acessibilidade-parcial .logo span,
+body.acessibilidade-parcial .logo-dots span,
+body.acessibilidade-parcial .principal-logo span,
+body.acessibilidade-parcial .footer-logo span,
+body.acessibilidade-parcial .principal-footer-logo span,
+body.acessibilidade-parcial .historico-favoritos-footer-logo span,
+body.acessibilidade-parcial .perfil-footer-logo span {
+    background-color: #FFFFFF !important;
+}
+
+/* Foco limpo na logo sem caixas amareladas internas */
+body.acessibilidade-parcial .logo:focus-visible,
+body.acessibilidade-parcial .principal-logo:focus-visible {
+    outline: 3px solid #FFFF00 !important;
+    outline-offset: 4px !important;
 }

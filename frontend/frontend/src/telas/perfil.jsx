@@ -1,12 +1,8 @@
-
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { requisicao } from "../servicos/api";
-import {
-    logout,
-    aplicarAcessibilidade
-} from "../servicos/auth";
+import { logout, aplicarAcessibilidade } from "../servicos/auth";
 
 import "../estilos/perfil.css";
 
@@ -27,20 +23,15 @@ function Perfil() {
         async function carregarPerfil() {
             try {
                 const dados = await requisicao("/usuarios/me");
-
                 setUsuario(dados);
 
                 const perfilSalvo = dados.configuracao?.tema;
+                const temaValido = ["SISTEMA", "PARCIAL", "AUXILIAR"].includes(perfilSalvo)
+                    ? perfilSalvo
+                    : "SISTEMA";
 
-                setTema(
-                    ["SISTEMA", "PARCIAL", "AUXILIAR"].includes(perfilSalvo)
-                        ? perfilSalvo
-                        : "SISTEMA"
-                );
-
-                setVelocidadeLeitura(
-                    dados.configuracao?.velocidadeLeitura ?? 1000
-                );
+                setTema(temaValido);
+                setVelocidadeLeitura(dados.configuracao?.velocidadeLeitura ?? 1000);
             } catch (error) {
                 setErro(error.message);
             } finally {
@@ -57,10 +48,7 @@ function Perfil() {
     }
 
     function formatarData(data) {
-        if (!data) {
-            return "Não informado";
-        }
-
+        if (!data) return "Não informado";
         return new Date(data).toLocaleString("pt-BR");
     }
 
@@ -71,21 +59,22 @@ function Perfil() {
             AUXILIAR: "Auxiliar",
             NONE: "Não definido"
         };
-
         return tipos[tipo] || tipo;
+    }
+
+    function handleMudarTema(novoTema) {
+        setTema(novoTema);
+        setMensagem("");
+        setErro("");
+        // Aplica o tema visualmente em tempo real para pré-visualização
+        aplicarAcessibilidade(novoTema);
     }
 
     async function salvarConfiguracoes() {
         const velocidade = Number(velocidadeLeitura);
 
-        if (
-            !Number.isInteger(velocidade) ||
-            velocidade < 100 ||
-            velocidade > 5000
-        ) {
-            setErro(
-                "A velocidade deve ser um número inteiro entre 100 e 5000 ms."
-            );
+        if (!Number.isInteger(velocidade) || velocidade < 100 || velocidade > 5000) {
+            setErro("A velocidade deve ser um número inteiro entre 100 e 5000 ms.");
             setMensagem("");
             return;
         }
@@ -95,16 +84,13 @@ function Perfil() {
         setErro("");
 
         try {
-            const resultado = await requisicao(
-                "/usuarios/configuracao",
-                {
-                    method: "PUT",
-                    body: JSON.stringify({
-                        tema,
-                        velocidadeLeitura: velocidade
-                    })
-                }
-            );
+            const resultado = await requisicao("/usuarios/configuracao", {
+                method: "PUT",
+                body: JSON.stringify({
+                    tema,
+                    velocidadeLeitura: velocidade
+                })
+            });
 
             const configuracaoSalva = resultado.configuracao;
 
@@ -114,15 +100,9 @@ function Perfil() {
             }));
 
             setTema(configuracaoSalva.tema);
-            setVelocidadeLeitura(
-                configuracaoSalva.velocidadeLeitura
-            );
+            setVelocidadeLeitura(configuracaoSalva.velocidadeLeitura);
 
-            localStorage.setItem(
-                "perfilVisao",
-                configuracaoSalva.tema
-            );
-
+            localStorage.setItem("perfilVisao", configuracaoSalva.tema);
             aplicarAcessibilidade(configuracaoSalva.tema);
 
             setMensagem("Configurações atualizadas com sucesso.");
@@ -136,45 +116,28 @@ function Perfil() {
     return (
         <main className="perfil-page">
             <header className="perfil-navbar">
-                <Link
-                    to="/principal"
-                    className="perfil-logo"
-                    aria-label="CECODE"
-                >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                <Link to="/principal" className="perfil-logo" aria-label="CECODE - Página Inicial">
+                    <div aria-hidden="true" className="logo-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
                 </Link>
 
-                <nav className="perfil-nav">
-                    <Link to="/principal">
-                        Início
-                    </Link>
-
-                    <Link to="/historico">
-                        Histórico
-                    </Link>
-
-                    <Link to="/perfil" className="active">
-                        Perfil
-                    </Link>
+                <nav className="perfil-nav" aria-label="Navegação Principal">
+                    <Link to="/principal">Início</Link>
+                    <Link to="/historico">Histórico</Link>
+                    <Link to="/perfil" className="active">Perfil</Link>
                 </nav>
 
                 <div className="perfil-actions">
-                    <button
-                        type="button"
-                        className="perfil-logout"
-                        onClick={handleLogout}
-                    >
+                    <button type="button" className="perfil-logout" onClick={handleLogout}>
                         Sair
                     </button>
-
-                    <Link to="/perfil" className="perfil-menu">
-                        Minha conta
-                    </Link>
+                    <Link to="/perfil" className="perfil-menu">Minha conta</Link>
                 </div>
             </header>
 
@@ -192,10 +155,8 @@ function Perfil() {
                     </section>
                 ) : erro && !usuario ? (
                     <section className="perfil-card">
-                        <div className="perfil-empty">
-                            <h3>
-                                Não foi possível carregar o perfil.
-                            </h3>
+                        <div className="perfil-empty" role="alert">
+                            <h3>Não foi possível carregar o perfil.</h3>
                             <p>{erro}</p>
                         </div>
                     </section>
@@ -204,9 +165,7 @@ function Perfil() {
                         <section className="perfil-card">
                             <div className="perfil-card-header">
                                 <div>
-                                    <span className="perfil-label">
-                                        DADOS DA CONTA
-                                    </span>
+                                    <span className="perfil-label">DADOS DA CONTA</span>
                                     <h2>Informações pessoais</h2>
                                 </div>
                             </div>
@@ -224,25 +183,17 @@ function Perfil() {
 
                                 <div className="perfil-info-item">
                                     <span>Tipo de usuário (cadastro)</span>
-                                    <strong>
-                                        {formatarTipoUsuario(
-                                            usuario.tipoUsuario
-                                        )}
-                                    </strong>
+                                    <strong>{formatarTipoUsuario(usuario.tipoUsuario)}</strong>
                                 </div>
 
                                 <div className="perfil-info-item">
                                     <span>Data de cadastro</span>
-                                    <strong>
-                                        {formatarData(usuario.dataCadastro)}
-                                    </strong>
+                                    <strong>{formatarData(usuario.dataCadastro)}</strong>
                                 </div>
 
                                 <div className="perfil-info-item">
                                     <span>Último acesso</span>
-                                    <strong>
-                                        {formatarData(usuario.ultimoAcesso)}
-                                    </strong>
+                                    <strong>{formatarData(usuario.ultimoAcesso)}</strong>
                                 </div>
                             </div>
                         </section>
@@ -250,9 +201,7 @@ function Perfil() {
                         <section className="perfil-card">
                             <div className="perfil-card-header">
                                 <div>
-                                    <span className="perfil-label">
-                                        CONFIGURAÇÕES
-                                    </span>
+                                    <span className="perfil-label">CONFIGURAÇÕES</span>
                                     <h2>Preferências</h2>
                                 </div>
                             </div>
@@ -261,61 +210,45 @@ function Perfil() {
                                 <div className="perfil-config-item">
                                     <div>
                                         <h3>Perfil de visão</h3>
-                                        <p>
-                                            Escolha o perfil visual utilizado
-                                            pela interface.
-                                        </p>
+                                        <p>Escolha o perfil visual utilizado pela interface.</p>
                                     </div>
 
                                     <select
                                         value={tema}
-                                        onChange={(event) => {
-                                            setTema(event.target.value);
-                                            setMensagem("");
-                                            setErro("");
-                                        }}
+                                        onChange={(e) => handleMudarTema(e.target.value)}
                                         className="perfil-config-select"
                                         aria-label="Perfil de visão"
                                     >
-                                        <option value="SISTEMA">
-                                            Visão completa
-                                        </option>
-                                        <option value="PARCIAL">
-                                            Visão parcial
-                                        </option>
-                                        <option value="AUXILIAR">
-                                            Visão auxiliar
-                                        </option>
+                                        <option value="SISTEMA">Visão completa</option>
+                                        <option value="PARCIAL">Visão parcial</option>
+                                        <option value="AUXILIAR">Visão auxiliar</option>
                                     </select>
                                 </div>
 
                                 <div className="perfil-config-item">
                                     <div>
                                         <h3>Velocidade de leitura</h3>
-                                        <p>
-                                            Tempo utilizado entre as células
-                                            do braile.
-                                        </p>
+                                        <p>Tempo utilizado entre as células do braile.</p>
                                     </div>
 
                                     <div className="perfil-config-input-wrapper">
                                         <input
+                                            id="input-velocidade"
                                             type="number"
                                             min="100"
                                             max="5000"
                                             step="100"
                                             value={velocidadeLeitura}
                                             onChange={(event) => {
-                                                setVelocidadeLeitura(
-                                                    event.target.value
-                                                );
+                                                setVelocidadeLeitura(event.target.value);
                                                 setMensagem("");
                                                 setErro("");
                                             }}
                                             className="perfil-config-input"
                                             aria-label="Velocidade de leitura em milissegundos"
+                                            aria-describedby="unidade-ms"
                                         />
-                                        <span>ms</span>
+                                        <span id="unidade-ms" aria-hidden="true">ms</span>
                                     </div>
                                 </div>
                             </div>
@@ -327,19 +260,17 @@ function Perfil() {
                                     onClick={salvarConfiguracoes}
                                     disabled={salvando}
                                 >
-                                    {salvando
-                                        ? "Salvando..."
-                                        : "Salvar alterações"}
+                                    {salvando ? "Salvando..." : "Salvar alterações"}
                                 </button>
 
                                 {mensagem && (
-                                    <p className="perfil-mensagem sucesso">
+                                    <p className="perfil-mensagem sucesso" role="status" aria-live="polite">
                                         {mensagem}
                                     </p>
                                 )}
 
                                 {erro && (
-                                    <p className="perfil-mensagem erro">
+                                    <p className="perfil-mensagem erro" role="alert" aria-live="assertive">
                                         {erro}
                                     </p>
                                 )}
@@ -352,7 +283,7 @@ function Perfil() {
             <footer className="perfil-footer">
                 <div className="perfil-footer-main">
                     <div className="perfil-footer-brand">
-                        <div className="perfil-footer-logo">
+                        <div className="perfil-footer-logo" aria-hidden="true">
                             <span></span>
                             <span></span>
                             <span></span>
@@ -362,9 +293,7 @@ function Perfil() {
                         </div>
 
                         <h3>CECODE</h3>
-                        <p>
-                            Ferramenta para auxílio da aprendizagem do braile.
-                        </p>
+                        <p>Ferramenta para auxílio da aprendizagem do braile.</p>
                     </div>
 
                     <div className="perfil-footer-column">
@@ -377,7 +306,7 @@ function Perfil() {
                     <div className="perfil-footer-column">
                         <h4>Projeto</h4>
                         <Link to="/">Sobre o CECODE</Link>
-                        <a href="#repositor">Repositório</a>
+                        <Link to="/repositorio">Repositório</Link>
                     </div>
                 </div>
 

@@ -17,12 +17,8 @@ class FavoritoService {
                 usuarioId
             },
             orderBy: [
-                {
-                    ordem: "asc"
-                },
-                {
-                    dataCriacao: "desc"
-                }
+                { ordem: "asc" },
+                { dataCriacao: "desc" }
             ]
         });
     }

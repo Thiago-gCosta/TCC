@@ -366,6 +366,33 @@
     transform: translateY(-1px);
 }
 
+/* ==========================================
+   SUPORTE DE ALTO CONTRASTE (PARCIAL)
+   ========================================== */
+
+body.acessibilidade-parcial .result-cell {
+    background: #FFFFFF !important;
+    border: 2px solid #FFFFFF !important;
+}
+
+body.acessibilidade-parcial .braile-point {
+    background: #CCCCCC !important;
+    opacity: 0.5;
+}
+
+body.acessibilidade-parcial .braile-point.active {
+    background: #000000 !important;
+    opacity: 1 !important;
+}
+
+body.acessibilidade-parcial .favorite-button {
+    color: #FFFFFF !important;
+}
+
+body.acessibilidade-parcial .favorite-button.active {
+    color: #FFFF00 !important;
+}
+
 /* Responsividade específica da Principal */
 
 @media (max-width: 750px) {
