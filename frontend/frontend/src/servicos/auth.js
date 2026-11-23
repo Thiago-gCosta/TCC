@@ -1,10 +1,10 @@
-
 import { requisicao } from "./api";
 
-const PERFIS_VISAO = ["SISTEMA", "PARCIAL", "AUXILIAR"];
+// Atualizado para os novos valores da Enum do Prisma
+const PERFIS_VISAO = ["COMPLETA", "PARCIAL", "AUXILIAR"];
 
 function normalizarPerfilVisao(perfil) {
-    return PERFIS_VISAO.includes(perfil) ? perfil : "SISTEMA";
+    return PERFIS_VISAO.includes(perfil) ? perfil : "COMPLETA";
 }
 
 export async function login(email, senha) {
@@ -17,19 +17,19 @@ export async function login(email, senha) {
 
     try {
         const usuario = await requisicao("/usuarios/me");
+        
+        // Puxa corretamente o perfilVisao da configuração do usuário
         const perfilVisao = normalizarPerfilVisao(
-            usuario.configuracao?.tema
+            usuario.configuracao?.perfilVisao
         );
 
-        localStorage.setItem("tipoUsuario", usuario.tipoUsuario);
         localStorage.setItem("perfilVisao", perfilVisao);
 
         aplicarAcessibilidade(perfilVisao);
     } catch (error) {
         localStorage.removeItem("token");
-        localStorage.removeItem("tipoUsuario");
         localStorage.removeItem("perfilVisao");
-        aplicarAcessibilidade("SISTEMA");
+        aplicarAcessibilidade("COMPLETA");
 
         throw error;
     }
@@ -37,14 +37,15 @@ export async function login(email, senha) {
     return dados;
 }
 
-export async function cadastrar(nome, email, senha, tipoUsuario) {
+// Atualizado para receber e enviar perfilVisao
+export async function cadastrar(nome, email, senha, perfilVisao) {
     const dados = await requisicao("/usuarios", {
         method: "POST",
         body: JSON.stringify({
             nome,
             email,
             senha,
-            tipoUsuario
+            perfilVisao
         })
     });
 
@@ -53,10 +54,6 @@ export async function cadastrar(nome, email, senha, tipoUsuario) {
 
 export function obterToken() {
     return localStorage.getItem("token");
-}
-
-export function obterTipoUsuario() {
-    return localStorage.getItem("tipoUsuario");
 }
 
 export function obterPerfilVisao() {
@@ -85,8 +82,7 @@ export function aplicarAcessibilidade(perfilVisao) {
 
 export function logout() {
     localStorage.removeItem("token");
-    localStorage.removeItem("tipoUsuario");
     localStorage.removeItem("perfilVisao");
 
-    aplicarAcessibilidade("SISTEMA");
+    aplicarAcessibilidade("COMPLETA");
 }

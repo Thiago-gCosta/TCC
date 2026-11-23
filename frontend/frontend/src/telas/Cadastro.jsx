@@ -10,7 +10,7 @@ function Cadastro() {
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
     const [confirmarSenha, setConfirmarSenha] = useState("");
-    const [tipoUsuario, setTipoUsuario] = useState("COMPLETA");
+    const [perfilVisao, setPerfilVisao] = useState("COMPLETA");
     const [erro, setErro] = useState("");
     const [carregando, setCarregando] = useState(false);
 
@@ -31,7 +31,7 @@ function Cadastro() {
                 nome,
                 email,
                 senha,
-                tipoUsuario
+                perfilVisao
             );
 
             navigate("/login");
@@ -101,15 +101,15 @@ function Cadastro() {
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="tipoUsuario">
-                            Tipo de visão do usuário
+                        <label htmlFor="perfilVisao">
+                            Perfil de Visão
                         </label>
 
                         <select
-                            id="tipoUsuario"
-                            value={tipoUsuario}
+                            id="perfilVisao"
+                            value={perfilVisao}
                             onChange={(event) =>
-                                setTipoUsuario(event.target.value)
+                                setPerfilVisao(event.target.value)
                             }
                             required
                         >

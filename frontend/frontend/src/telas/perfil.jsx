@@ -13,7 +13,7 @@ function Perfil() {
     const [erro, setErro] = useState("");
     const [carregando, setCarregando] = useState(true);
 
-    const [tema, setTema] = useState("SISTEMA");
+    const [perfilVisao, setPerfilVisao] = useState("COMPLETA");
     const [velocidadeLeitura, setVelocidadeLeitura] = useState(1000);
 
     const [salvando, setSalvando] = useState(false);
@@ -25,12 +25,12 @@ function Perfil() {
                 const dados = await requisicao("/usuarios/me");
                 setUsuario(dados);
 
-                const perfilSalvo = dados.configuracao?.tema;
-                const temaValido = ["SISTEMA", "PARCIAL", "AUXILIAR"].includes(perfilSalvo)
+                const perfilSalvo = dados.configuracao?.perfilVisao;
+                const perfilValido = ["COMPLETA", "PARCIAL", "AUXILIAR"].includes(perfilSalvo)
                     ? perfilSalvo
-                    : "SISTEMA";
+                    : "COMPLETA";
 
-                setTema(temaValido);
+                setPerfilVisao(perfilValido);
                 setVelocidadeLeitura(dados.configuracao?.velocidadeLeitura ?? 1000);
             } catch (error) {
                 setErro(error.message);
@@ -52,22 +52,12 @@ function Perfil() {
         return new Date(data).toLocaleString("pt-BR");
     }
 
-    function formatarTipoUsuario(tipo) {
-        const tipos = {
-            COMPLETA: "Completa",
-            PARCIAL: "Parcial",
-            AUXILIAR: "Auxiliar",
-            NONE: "Não definido"
-        };
-        return tipos[tipo] || tipo;
-    }
-
-    function handleMudarTema(novoTema) {
-        setTema(novoTema);
+    function handleMudarPerfil(novoPerfil) {
+        setPerfilVisao(novoPerfil);
         setMensagem("");
         setErro("");
         // Aplica o tema visualmente em tempo real para pré-visualização
-        aplicarAcessibilidade(novoTema);
+        aplicarAcessibilidade(novoPerfil);
     }
 
     async function salvarConfiguracoes() {
@@ -87,7 +77,7 @@ function Perfil() {
             const resultado = await requisicao("/usuarios/configuracao", {
                 method: "PUT",
                 body: JSON.stringify({
-                    tema,
+                    perfilVisao,
                     velocidadeLeitura: velocidade
                 })
             });
@@ -99,11 +89,11 @@ function Perfil() {
                 configuracao: configuracaoSalva
             }));
 
-            setTema(configuracaoSalva.tema);
+            setPerfilVisao(configuracaoSalva.perfilVisao);
             setVelocidadeLeitura(configuracaoSalva.velocidadeLeitura);
 
-            localStorage.setItem("perfilVisao", configuracaoSalva.tema);
-            aplicarAcessibilidade(configuracaoSalva.tema);
+            localStorage.setItem("perfilVisao", configuracaoSalva.perfilVisao);
+            aplicarAcessibilidade(configuracaoSalva.perfilVisao);
 
             setMensagem("Configurações atualizadas com sucesso.");
         } catch (error) {
@@ -182,11 +172,6 @@ function Perfil() {
                                 </div>
 
                                 <div className="perfil-info-item">
-                                    <span>Tipo de usuário (cadastro)</span>
-                                    <strong>{formatarTipoUsuario(usuario.tipoUsuario)}</strong>
-                                </div>
-
-                                <div className="perfil-info-item">
                                     <span>Data de cadastro</span>
                                     <strong>{formatarData(usuario.dataCadastro)}</strong>
                                 </div>
@@ -214,12 +199,12 @@ function Perfil() {
                                     </div>
 
                                     <select
-                                        value={tema}
-                                        onChange={(e) => handleMudarTema(e.target.value)}
+                                        value={perfilVisao}
+                                        onChange={(e) => handleMudarPerfil(e.target.value)}
                                         className="perfil-config-select"
                                         aria-label="Perfil de visão"
                                     >
-                                        <option value="SISTEMA">Visão completa</option>
+                                        <option value="COMPLETA">Visão completa</option>
                                         <option value="PARCIAL">Visão parcial</option>
                                         <option value="AUXILIAR">Visão auxiliar</option>
                                     </select>

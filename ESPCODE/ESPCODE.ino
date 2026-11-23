@@ -1,40 +1,43 @@
 #include <WiFi.h>
 #include <WebSocketsClient.h>
 #include <ArduinoJson.h>
+#include <ArduinoOTA.h>
 
 const char* SSID = "VETORIAL_49";
-const char* SENHA = "";
-const char* SERVER_IP = "";
+const char* SENHA = "18434957";
+const char* SERVER_IP = "192.168.2.100"; // Confirme se o IP é este
 const int SERVER_PORT = 3000;
 const char* SERVER_PATH = "/esp32";
 
 WebSocketsClient webSocket;
 
-const int GPIO_BRAILLE[6] = {
-    13, 14, 16, 17, 18, 19
-};
+const int GPIO_BRAILLE[6] = { 19, 14, 16, 17, 18, 13 };
 
-const int GPIO_BOTAO = 25;
+// Pinos dos Botões (0: Avançar, 1: Voltar, 2: Reiniciar Palavra)
+const int NUM_BOTOES = 3;
+const int PINO_BOTOES[NUM_BOTOES] = { 25, 26, 27 };
 
-JsonDocument dadosDoc;
+JsonDocument dadosDoc; // Agora armazena permanentemente os dados
 JsonArray dadosBraille;
 
 int indiceAtual = 0;
-
 bool traducaoAtiva = false;
 bool modoAutomatico = false;
 bool repousoManual = false;
 
 unsigned long inicioCelula = 0;
 unsigned long inicioUsoManual = 0;
-unsigned long ultimoDebounce = 0;
+
+unsigned long ultimoDebounce[NUM_BOTOES] = { 0, 0, 0 };
+bool estadoBotaoEstavel[NUM_BOTOES] = { HIGH, HIGH, HIGH };
+bool ultimoEstadoLeitura[NUM_BOTOES] = { HIGH, HIGH, HIGH };
+
+// Trava anti-curto para isolar os pinos colados
+unsigned long travaGlobalBotoes = 0; 
 
 unsigned long tempoLeitura = 1000;
-
 const unsigned long TEMPO_REPOUSO = 60000;
 const unsigned long TEMPO_DEBOUNCE = 50;
-
-bool estadoBotaoEstavel = HIGH;
 
 void desligarCelula() {
     for (int i = 0; i < 6; i++) {
@@ -49,308 +52,181 @@ void executarCelula(JsonArray celula) {
 
     for (int i = 0; i < 6; i++) {
         int estado = celula[i];
-
-        digitalWrite(
-            GPIO_BRAILLE[i],
-            estado == 1 ? HIGH : LOW
-        );
-
+        digitalWrite(GPIO_BRAILLE[i], estado == 1 ? HIGH : LOW);
         Serial.print("GPIO ");
         Serial.print(GPIO_BRAILLE[i]);
         Serial.print(" -> ");
-        Serial.println(
-            estado == 1 ? "ON" : "OFF"
-        );
+        Serial.println(estado == 1 ? "ON" : "OFF");
     }
 }
 
 void finalizarTraducao() {
     desligarCelula();
-
     traducaoAtiva = false;
     repousoManual = false;
     indiceAtual = 0;
-
-    Serial.println();
     Serial.println("TRADUÇÃO FINALIZADA");
 }
 
 void entrarEmRepouso() {
     desligarCelula();
-
     repousoManual = true;
-
-    Serial.println();
     Serial.println("MODO DE REPOUSO");
-    Serial.print("Célula preservada: ");
-    Serial.println(indiceAtual + 1);
 }
 
 void sairDoRepouso() {
     repousoManual = false;
-
-    executarCelula(
-        dadosBraille[indiceAtual]
-    );
-
+    executarCelula(dadosBraille[indiceAtual]);
     inicioUsoManual = millis();
-
-    Serial.println();
-    Serial.print("Célula ");
-    Serial.print(indiceAtual + 1);
-    Serial.println(" reativada.");
 }
 
-void iniciarTraducao(
-    JsonArray dados,
-    const char* modo,
-    unsigned long tempo
-) {
-    if (dados.isNull()) {
-        Serial.println("Dados Braille inválidos.");
-        return;
-    }
-
-    if (
-        strcmp(modo, "automatico") != 0 &&
-        strcmp(modo, "manual") != 0
-    ) {
-        Serial.println("Modo inválido.");
-        return;
-    }
-
-    dadosDoc.clear();
-    dadosDoc["dados"] = dados;
-
-    dadosBraille =
-        dadosDoc["dados"].as<JsonArray>();
+void iniciarTraducao(const char* modo, unsigned long tempo) {
+    dadosBraille = dadosDoc["dados"].as<JsonArray>();
+    if (dadosBraille.isNull() || (strcmp(modo, "automatico") != 0 && strcmp(modo, "manual") != 0)) return;
 
     indiceAtual = 0;
-    modoAutomatico =
-        strcmp(modo, "automatico") == 0;
-
+    modoAutomatico = strcmp(modo, "automatico") == 0;
     tempoLeitura = tempo;
     traducaoAtiva = true;
     repousoManual = false;
 
-    Serial.println();
     Serial.println("NOVA TRADUÇÃO");
-    Serial.print("Modo: ");
-    Serial.println(modo);
-
-    if (modoAutomatico) {
-        Serial.print("Tempo por célula: ");
-        Serial.print(tempoLeitura);
-        Serial.println(" ms");
-    } else {
-        Serial.println(
-            "Proteção de repouso: 60 segundos"
-        );
-    }
-
-    Serial.print("Quantidade de células: ");
-    Serial.println(dadosBraille.size());
-
-    executarCelula(
-        dadosBraille[indiceAtual]
-    );
-
+    executarCelula(dadosBraille[indiceAtual]);
     inicioCelula = millis();
-
-    if (!modoAutomatico) {
-        inicioUsoManual = millis();
-    }
+    if (!modoAutomatico) inicioUsoManual = millis();
 }
 
 void processarTraducao() {
-    if (!traducaoAtiva || !modoAutomatico) {
-        return;
-    }
-
-    unsigned long agora = millis();
-
-    if (
-        agora - inicioCelula <
-        tempoLeitura
-    ) {
-        return;
-    }
+    if (!traducaoAtiva || !modoAutomatico || (millis() - inicioCelula < tempoLeitura)) return;
 
     desligarCelula();
-
     indiceAtual++;
 
-    if (
-        indiceAtual >=
-        dadosBraille.size()
-    ) {
+    if (indiceAtual >= dadosBraille.size()) {
         finalizarTraducao();
         return;
     }
 
-    executarCelula(
-        dadosBraille[indiceAtual]
-    );
-
+    executarCelula(dadosBraille[indiceAtual]);
     inicioCelula = millis();
 }
 
 void processarRepousoManual() {
-    if (
-        !traducaoAtiva ||
-        modoAutomatico ||
-        repousoManual
-    ) {
-        return;
-    }
+    if (!traducaoAtiva || modoAutomatico || repousoManual) return;
 
-    if (
-        millis() - inicioUsoManual >=
-        TEMPO_REPOUSO
-    ) {
+    if (millis() - inicioUsoManual >= TEMPO_REPOUSO) {
         entrarEmRepouso();
     }
 }
 
-void avancarCelulaManual() {
-    if (
-        !traducaoAtiva ||
-        modoAutomatico
-    ) {
-        return;
+bool isEspaco(JsonArray celula) {
+    for (int i = 0; i < 6; i++) {
+        if (celula[i] == 1) return false;
     }
+    return true;
+}
 
-    if (repousoManual) {
-        sairDoRepouso();
-        return;
-    }
+void avancarCelulaManual() {
+    if (!traducaoAtiva || modoAutomatico) return;
+    if (repousoManual) { sairDoRepouso(); return; }
 
     desligarCelula();
-
     indiceAtual++;
 
-    if (
-        indiceAtual >=
-        dadosBraille.size()
-    ) {
+    if (indiceAtual >= dadosBraille.size()) {
         finalizarTraducao();
         return;
     }
 
-    executarCelula(
-        dadosBraille[indiceAtual]
-    );
-
+    executarCelula(dadosBraille[indiceAtual]);
     inicioUsoManual = millis();
 }
 
-void processarBotao() {
-    bool leitura = digitalRead(GPIO_BOTAO);
+void voltarCelulaManual() {
+    if (!traducaoAtiva || modoAutomatico) return;
+    if (repousoManual) { sairDoRepouso(); return; }
 
-    if (leitura != estadoBotaoEstavel) {
-        ultimoDebounce = millis();
+    desligarCelula();
+    if (indiceAtual > 0) {
+        indiceAtual--;
     }
 
-    if (
-        millis() - ultimoDebounce >=
-        TEMPO_DEBOUNCE
-    ) {
-        if (leitura != estadoBotaoEstavel) {
-            estadoBotaoEstavel = leitura;
+    executarCelula(dadosBraille[indiceAtual]);
+    inicioUsoManual = millis();
+}
 
-            if (estadoBotaoEstavel == LOW) {
-                avancarCelulaManual();
+void reiniciarPalavraManual() {
+    if (!traducaoAtiva || modoAutomatico) return;
+    if (repousoManual) { sairDoRepouso(); return; }
+
+    desligarCelula();
+
+    while (indiceAtual > 0) {
+        indiceAtual--;
+        if (isEspaco(dadosBraille[indiceAtual])) {
+            indiceAtual++; // Avança um para ficar na primeira letra
+            break;
+        }
+    }
+
+    executarCelula(dadosBraille[indiceAtual]);
+    inicioUsoManual = millis();
+}
+
+void processarBotoes() {
+    for (int i = 0; i < NUM_BOTOES; i++) {
+        bool leitura = digitalRead(PINO_BOTOES[i]);
+
+        if (leitura != ultimoEstadoLeitura[i]) {
+            ultimoDebounce[i] = millis();
+        }
+
+        if ((millis() - ultimoDebounce[i]) >= TEMPO_DEBOUNCE) {
+            if (leitura != estadoBotaoEstavel[i]) {
+                estadoBotaoEstavel[i] = leitura;
+
+                // Se o botão foi pressionado (LOW)
+                if (estadoBotaoEstavel[i] == LOW) {
+                    
+                    // TRAVA DE EXCLUSIVIDADE MÚTUA (Ignora curtos físicos nos pinos vizinhos)
+                    if (millis() - travaGlobalBotoes > 300) {
+                        
+                        if (i == 0) avancarCelulaManual();       // Pino 25
+                        else if (i == 1) voltarCelulaManual();   // Pino 26
+                        else if (i == 2) reiniciarPalavraManual(); // Pino 27
+                        
+                        travaGlobalBotoes = millis(); // Bloqueia todos os outros botões por 300ms
+                    }
+                }
             }
         }
+        ultimoEstadoLeitura[i] = leitura;
     }
 }
 
 void processarMensagem(uint8_t* payload) {
-    Serial.println();
-    Serial.println("Mensagem recebida:");
-    Serial.println((char*)payload);
+    JsonDocument docTemp;
+    DeserializationError erro = deserializeJson(docTemp, payload);
+    if (erro || strcmp(docTemp["tipo"], "braile") != 0) return;
 
-    JsonDocument doc;
+    // Alojamento seguro: faz uma cópia profunda para a memória global não evaporar
+    dadosDoc.clear();
+    dadosDoc.set(docTemp);
 
-    DeserializationError erro =
-        deserializeJson(doc, payload);
-
-    if (erro) {
-        Serial.print("Erro no JSON: ");
-        Serial.println(erro.c_str());
-        return;
-    }
-
-    const char* tipo = doc["tipo"];
-
-    if (
-        tipo == nullptr ||
-        strcmp(tipo, "braile") != 0
-    ) {
-        Serial.println("Mensagem ignorada.");
-        return;
-    }
-
-    const char* modo = doc["modo"];
-
-    if (modo == nullptr) {
-        Serial.println("Modo não informado.");
-        return;
-    }
-
-    unsigned long tempo = 1000;
-
-    if (
-        strcmp(modo, "automatico") == 0
-    ) {
-        if (doc["tempo"].isNull()) {
-            Serial.println("Tempo não informado.");
-            return;
-        }
-
-        tempo =
-            doc["tempo"].as<unsigned long>();
-
-        if (tempo == 0) {
-            Serial.println("Tempo inválido.");
-            return;
-        }
-    }
-
-    JsonArray dados =
-        doc["dados"].as<JsonArray>();
-
-    iniciarTraducao(
-        dados,
-        modo,
-        tempo
-    );
+    const char* modo = dadosDoc["modo"];
+    unsigned long tempo = (strcmp(modo, "automatico") == 0) ? dadosDoc["tempo"].as<unsigned long>() : 1000;
+    
+    iniciarTraducao(modo, tempo);
 }
 
-void webSocketEvent(
-    WStype_t type,
-    uint8_t* payload,
-    size_t length
-) {
+void webSocketEvent(WStype_t type, uint8_t* payload, size_t length) {
     switch (type) {
-
-        case WStype_DISCONNECTED:
-            Serial.println(
-                "WebSocket desconectado."
-            );
-            break;
-
         case WStype_CONNECTED:
-            Serial.println();
-            Serial.println(
-                "ESP32 conectado ao backend!"
-            );
+            Serial.println("ESP32 conectado ao backend!");
             break;
-
         case WStype_TEXT:
             processarMensagem(payload);
             break;
-
         default:
             break;
     }
@@ -359,71 +235,31 @@ void webSocketEvent(
 void setup() {
     Serial.begin(115200);
 
-    delay(1000);
-
-    Serial.println();
-    Serial.println("CECODE - ESP32");
-
     for (int i = 0; i < 6; i++) {
-        pinMode(
-            GPIO_BRAILLE[i],
-            OUTPUT
-        );
-
-        digitalWrite(
-            GPIO_BRAILLE[i],
-            LOW
-        );
+        pinMode(GPIO_BRAILLE[i], OUTPUT);
+        digitalWrite(GPIO_BRAILLE[i], LOW);
     }
 
-    pinMode(
-        GPIO_BOTAO,
-        INPUT_PULLUP
-    );
-
-    Serial.print("Conectando ao Wi-Fi");
-
-    WiFi.begin(
-        SSID,
-        SENHA
-    );
-
-    while (
-        WiFi.status() != WL_CONNECTED
-    ) {
-        delay(500);
-        Serial.print(".");
+    for (int i = 0; i < NUM_BOTOES; i++) {
+        pinMode(PINO_BOTOES[i], INPUT_PULLUP);
     }
 
-    Serial.println();
-    Serial.println("Wi-Fi conectado!");
+    WiFi.begin(SSID, SENHA);
+    while (WiFi.status() != WL_CONNECTED) { delay(500); }
 
-    Serial.print("IP do ESP32: ");
-    Serial.println(WiFi.localIP());
+    ArduinoOTA.setHostname("CECODE-ESP32");
+    ArduinoOTA.setPassword("cecode123");
+    ArduinoOTA.begin();
 
-    Serial.println(
-        "Conectando ao WebSocket..."
-    );
-
-    webSocket.begin(
-        SERVER_IP,
-        SERVER_PORT,
-        SERVER_PATH
-    );
-
-    webSocket.onEvent(
-        webSocketEvent
-    );
-
-    webSocket.setReconnectInterval(
-        5000
-    );
+    webSocket.begin(SERVER_IP, SERVER_PORT, SERVER_PATH);
+    webSocket.onEvent(webSocketEvent);
+    webSocket.setReconnectInterval(5000);
 }
 
 void loop() {
+    ArduinoOTA.handle();
     webSocket.loop();
-
     processarTraducao();
     processarRepousoManual();
-    processarBotao();
+    processarBotoes();
 }

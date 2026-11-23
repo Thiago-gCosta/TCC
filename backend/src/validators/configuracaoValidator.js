@@ -1,9 +1,8 @@
-
 const { z } = require("zod");
 
 const configuracaoSchema = z.object({
-    tema: z.enum(
-        ["SISTEMA", "PARCIAL", "AUXILIAR"],
+    perfilVisao: z.enum(
+        ["COMPLETA", "PARCIAL", "AUXILIAR"],
         {
             message: "Selecione um perfil de visão válido."
         }

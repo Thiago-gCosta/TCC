@@ -15,7 +15,7 @@ const conteudos = {
         titulo: "Modelagem e montagem",
         texto:
           "Esta seção pode reunir os modelos tridimensionais, as medidas e as orientações para montagem do dispositivo.",
-        imagem: "",
+        imagem: "imagens/Montagem Desenho Montagem.jpg",
         descricaoImagem: "Modelo tridimensional do dispositivo",
       },
     ],
@@ -151,9 +151,8 @@ function BlocoConteudo({ item, indice }) {
 
   return (
     <article
-      className={`repositorio-bloco ${
-        imagemPrimeiro ? "repositorio-bloco-imagem-primeiro" : ""
-      }`}
+      className={`repositorio-bloco ${imagemPrimeiro ? "repositorio-bloco-imagem-primeiro" : ""
+        }`}
     >
       <div className="repositorio-bloco-azul">
         {imagemPrimeiro ? (
@@ -192,10 +191,10 @@ function BlocoConteudo({ item, indice }) {
 
 export default function Repositorio() {
   const [secaoAtiva, setSecaoAtiva] = useState("Sobre");
-  const [tema, setTema] = useState("SISTEMA");
+  const [tema, setTema] = useState("COMPLETA"); // Mudar de SISTEMA para COMPLETA
 
   useEffect(() => {
-    const temaSalvo = localStorage.getItem("perfilVisao") || "SISTEMA";
+    const temaSalvo = localStorage.getItem("perfilVisao") || "COMPLETA"; // Mudar aqui também
     setTema(temaSalvo);
     aplicarAcessibilidade(temaSalvo);
   }, []);
@@ -249,7 +248,7 @@ export default function Repositorio() {
             className="perfil-config-select"
             aria-label="Perfil de visão da interface"
           >
-            <option value="SISTEMA">Visão completa</option>
+            <option value="COMPLETA">Visão completa</option>
             <option value="PARCIAL">Visão parcial</option>
             <option value="AUXILIAR">Visão auxiliar</option>
           </select>
