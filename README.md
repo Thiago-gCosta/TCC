@@ -1,6 +1,6 @@
 # CECODE
 
-Mecanismo robótico acessível de tradução para o braile com plataforma auxiliadora na aprendizagem da linguagem. A aplicação converte palavras e frases digitadas na interface web para o padrão da Grafia Braille da Língua Portuguesa e envia os comandos via rede local para um ESP32, que aciona uma célula braile física composta por seis micro eletroímãs solenoides.
+Mecanismo robótico acessível de tradução para o braile com plataforma auxiliadora na aprendizagem da linguagem. A aplicação converte palavras e frases digitadas na interface web para o padrão da Grafia braile da Língua Portuguesa e envia os comandos via rede local para um ESP32, que aciona uma célula braile física composta por seis micro eletroímãs solenoides.
 
 ## Como funciona
 
@@ -18,13 +18,13 @@ Mecanismo robótico acessível de tradução para o braile com plataforma auxili
 ## Estrutura do repositório
 
 ```text
-├── backend/                  # API REST, autenticação JWT, Prisma e tabela de conversão Braille
+├── backend/                  # API REST, autenticação JWT, Prisma e tabela de conversão braile
 │   ├── prisma/               # Schema e migrations do banco MySQL
 │   └── src/
 │       ├── controllers/      # Regras de negócio (usuários, autenticação, tradução, favoritos)
 │       ├── middlewares/      # Validação de token JWT
 │       ├── routes/           # Rotas da API
-│       └── utils/            # Mapeamento dos caracteres em Braille (braileAlphabet.js)
+│       └── utils/            # Mapeamento dos caracteres em braile (braileAlphabet.js)
 ├── frontend/                 # Aplicação web em React + Vite
 │   └── src/
 │       ├── componentes/      # Componentes de interface e acessibilidade
