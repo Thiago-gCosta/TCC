@@ -111,11 +111,18 @@ const conteudos = {
               "Baixar arquivo modelo 3D Conector ponto STL — Haste de transmissão reta dos solenoides",
           },
           {
-            arquivo: "Conector_Angulado.stl",
-            url: "/arquivos/Conector_Angulado.stl",
-            detalhe: "Haste angulada para os solenoides externos",
+            arquivo: "Conector_Angulado_Esquerdo.stl",
+            url: "/arquivos/Conector_Angulado_Esquerdo.stl",
+            detalhe: "Haste angulada para o solenoide da extremidade esquerda",
             ariaLabel:
-              "Baixar arquivo modelo 3D Conector Angulado ponto STL — Haste angulada para solenoides extremos",
+              "Baixar arquivo modelo 3D Conector Angulado Esquerdo ponto STL — Haste angulada para solenoide extremo esquerdo",
+          },
+          {
+            arquivo: "Conector_Angulado_Direito.stl",
+            url: "/arquivos/Conector_Angulado_Direito.stl",
+            detalhe: "Haste angulada para o solenoide da extremidade direita",
+            ariaLabel:
+              "Baixar arquivo modelo 3D Conector Angulado Direito ponto STL — Haste angulada para solenoide extremo direito",
           },
         ],
       },
