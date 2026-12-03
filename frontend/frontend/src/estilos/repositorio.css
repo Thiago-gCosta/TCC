@@ -1,132 +1,200 @@
-/* Repositório: estilos exclusivos da página */
+/* Repositório: estilos exclusivos da página (herda navbar, logo e tokens do global.css) */
 
 .repositorio-page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: var(--cor-fundo);
-  color: var(--cor-texto);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
-/* Cabeçalho */
+/* =========================================================
+   ACESSIBILIDADE GERAL, SKIP LINK E FOCO POR TECLADO (TAB)
+   ========================================================= */
 
-.repositorio-navbar {
+.repositorio-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.repositorio-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 2000;
+  padding: 12px 18px;
+  background: var(--cor-azul-escuro);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 7px;
+  text-decoration: none;
+}
+
+.repositorio-skip-link:focus,
+.repositorio-skip-link:focus-visible {
+  left: 16px;
+  top: 16px;
+  outline: 3px solid var(--cor-texto);
+  outline-offset: 3px;
+}
+
+.repositorio-page :focus-visible,
+.repositorio-modal-conteudo :focus-visible {
+  outline: 3px solid var(--cor-azul-escuro);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.repositorio-apresentacao-azul :focus-visible,
+.repositorio-bloco-azul :focus-visible,
+.repositorio-nav-etapa-btn.proxima:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+.repositorio-conteudo:focus,
+.repositorio-apresentacao-azul h1:focus {
+  outline: none;
+}
+
+.repositorio-conteudo:focus-visible,
+.repositorio-apresentacao-azul h1:focus-visible {
+  outline: 3px solid var(--cor-azul-escuro);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.repositorio-apresentacao-azul h1:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+/* =========================================================
+   NAVBAR, TÓPICOS E AÇÕES (PADRÃO global.css + home.css)
+   ========================================================= */
+
+.repositorio-nav-wrapper {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 8%;
-  min-height: 90px;
+  justify-content: center;
 }
-
-/* Categorias centrais (Navegação de abas) */
 
 .repositorio-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 28px;
+  gap: 22px;
 }
 
 .repositorio-nav button {
-  padding: 8px 12px;
+  margin: 0;
+  padding: 6px 10px;
   border: none;
+  border-radius: 6px;
   background: transparent;
   color: var(--cor-azul-escuro);
-  font: inherit;
-  font-size: 1.05rem;
+  font-size: 14px;
   font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
-  border-bottom: 2px solid transparent;
-  transition: all 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .repositorio-nav button:hover {
-  opacity: 0.8;
+  opacity: 0.65;
 }
 
 .repositorio-nav button.ativo {
-  color: var(--cor-azul-escuro);
   font-weight: 700;
-  border-bottom-color: var(--cor-azul-escuro);
-}
-
-.repositorio-nav button:focus-visible {
-  outline: 3px solid var(--cor-azul-escuro);
-  outline-offset: 3px;
-}
-
-/* Ações à direita (Seletor + Login) */
-
-.repositorio-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
 }
 
 .repositorio-actions .perfil-config-select {
-  padding: 8px 12px;
+  height: 38px;
+  padding: 0 12px;
   border-radius: 7px;
   border: 1px solid var(--cor-borda);
   background: #FFFFFF;
   color: var(--cor-texto);
   font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
 }
 
-.repositorio-actions .principal-logout {
-  padding: 10px 18px;
-  border: 1px solid var(--cor-azul-escuro);
+/* Padrão .login-button (home.css): azul escuro, texto branco e só aumenta no hover */
+.repositorio-navbar a.principal-logout,
+.repositorio-navbar a.principal-logout:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: 0;
   border-radius: 7px;
   background: var(--cor-azul-escuro);
   color: #FFFFFF;
-  font-family: inherit;
   font-size: 13px;
   font-weight: 500;
+  white-space: nowrap;
   text-decoration: none;
-  cursor: pointer;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.repositorio-actions .principal-logout:hover {
-  transform: translateY(-1px);
-  opacity: 0.9;
+.repositorio-navbar a.principal-logout:hover,
+.repositorio-navbar a.principal-logout:focus-visible {
+  background: var(--cor-azul-escuro);
+  color: #FFFFFF;
+  opacity: 0.88;
+  transform: scale(1.08);
 }
 
-/* Área de conteúdo */
-
-.repositorio-conteudo {
-  flex: 1;
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 35px 30px 80px;
-}
+/* =========================================================
+   GRID DOS BLOCOS E CARDS
+   ========================================================= */
 
 .repositorio-apresentacao,
 .repositorio-bloco {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
-  gap: 22px;
+  gap: 24px;
 }
 
 .repositorio-apresentacao {
   margin-bottom: 24px;
 }
 
-/* Cards e blocos */
+.repositorio-apresentacao-sem-imagem,
+.repositorio-bloco-sem-imagem {
+  grid-template-columns: 1fr;
+}
+
+.repositorio-apresentacao-sem-imagem .repositorio-apresentacao-azul,
+.repositorio-bloco-sem-imagem > div {
+  width: 100%;
+  max-width: 100%;
+}
+
+.repositorio-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
 
 .repositorio-apresentacao-azul,
 .repositorio-bloco-azul {
   background: var(--cor-azul);
   color: #FFFFFF;
-  box-shadow: 0 4px 15px rgba(31, 78, 121, 0.12);
+  box-shadow: 0 8px 25px rgba(31, 78, 121, 0.15);
 }
 
 .repositorio-apresentacao-cinza,
 .repositorio-bloco-cinza {
-  background: #EFECE6;
+  background: var(--cor-aba);
   color: var(--cor-texto);
   border: 1px solid var(--cor-borda);
 }
@@ -136,112 +204,877 @@
 .repositorio-bloco-azul,
 .repositorio-bloco-cinza {
   min-width: 0;
-  min-height: 200px;
+  min-height: 230px;
   padding: 32px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   border-radius: 10px;
   overflow-wrap: anywhere;
+  scroll-margin-top: 24px;
+}
+
+/* Selos de Etapa e Passo */
+
+.repositorio-etapa-tag,
+.repositorio-passo-badge {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.repositorio-etapa-tag,
+.repositorio-bloco-azul .repositorio-passo-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.repositorio-bloco-cinza .repositorio-passo-badge {
+  background: var(--cor-azul-escuro);
+  color: #FFFFFF;
 }
 
 .repositorio-apresentacao h1 {
   margin: 0 0 14px;
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.22;
 }
 
 .repositorio-apresentacao p,
 .repositorio-bloco p {
   margin: 0;
-  line-height: 1.6;
-  font-size: 0.98rem;
+  line-height: 1.65;
+  font-size: 15px;
 }
 
 .repositorio-bloco h3 {
   margin: 0 0 12px;
-  font-size: 1.3rem;
+  font-size: 20px;
   font-weight: 600;
+  line-height: 1.3;
 }
 
-.repositorio-detalhes {
+/* =========================================================
+   DOWNLOADS INTEGRADOS DENTRO DE CADA PASSO
+   ========================================================= */
+
+.repositorio-passo-arquivos {
+  margin-top: 22px;
+  padding-top: 16px;
+}
+
+.repositorio-bloco-azul .repositorio-passo-arquivos {
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.repositorio-bloco-cinza .repositorio-passo-arquivos {
+  border-top: 1px solid var(--cor-borda);
+}
+
+.repositorio-passo-arquivos-titulo {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.repositorio-arquivos-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 10px;
 }
 
-/* Imagens */
+.repositorio-arquivo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 7px;
+}
 
-.repositorio-apresentacao-cinza img,
-.repositorio-bloco img {
+.repositorio-bloco-azul .repositorio-arquivo-item {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.repositorio-bloco-cinza .repositorio-arquivo-item {
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+}
+
+.repositorio-arquivo-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.repositorio-arquivo-texto strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.repositorio-arquivo-texto span {
+  font-size: 13px;
+  opacity: 0.9;
+  line-height: 1.35;
+}
+
+.repositorio-arquivo-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.repositorio-link-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.repositorio-icone-github {
+  flex-shrink: 0;
   display: block;
+}
+
+.repositorio-bloco-azul a.repositorio-arquivo-btn,
+.repositorio-bloco-azul a.repositorio-arquivo-btn:visited {
+  background: #FFFFFF;
+  color: var(--cor-azul-escuro);
+}
+
+.repositorio-bloco-cinza a.repositorio-arquivo-btn,
+.repositorio-bloco-cinza a.repositorio-arquivo-btn:visited {
+  background: var(--cor-azul-escuro);
+  color: #FFFFFF;
+}
+
+.repositorio-arquivo-btn:hover,
+.repositorio-arquivo-btn:focus-visible {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* =========================================================
+   IMAGENS E CONTAINER DE MÍDIA
+   ========================================================= */
+
+.repositorio-page .repositorio-bloco-midia {
   width: 100%;
-  max-height: 280px;
-  object-fit: contain;
-  margin: 0 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--cor-texto);
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .repositorio-imagem-vazia {
   width: 100%;
-  min-height: 160px;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: 2px dashed var(--cor-borda);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cor-texto-secundario);
+}
+
+.repositorio-imagem-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.repositorio-bloco-midia img,
+.repositorio-imagem-btn img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.repositorio-imagem-btn:hover img,
+.repositorio-imagem-btn:focus-visible img {
+  transform: scale(1.015);
+}
+
+.repositorio-imagem-dica {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: var(--cor-azul-escuro);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* =========================================================
+   MODAL / LIGHTBOX DE AMPLIAÇÃO DE IMAGEM
+   ========================================================= */
+
+.repositorio-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(23, 32, 51, 0.75);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  border: 2px dashed currentColor;
-  border-radius: 8px;
-  text-align: center;
+}
+
+.repositorio-modal-conteudo {
+  position: relative;
+  width: min(100%, 1040px);
+  max-height: 92vh;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid var(--cor-borda);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.repositorio-modal-fechar {
+  align-self: flex-end;
+  padding: 10px 18px;
+  border-radius: 7px;
+  border: none;
+  background: var(--cor-azul-escuro);
+  color: #FFFFFF;
+  font-size: 13px;
   font-weight: 500;
-  opacity: 0.75;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-/* Suporte Total para Acessibilidade Parcial (Alto Contraste) */
+.repositorio-modal-fechar:hover,
+.repositorio-modal-fechar:focus-visible {
+  transform: scale(1.05);
+  opacity: 0.88;
+}
 
-body.acessibilidade-parcial .repositorio-page {
+.repositorio-modal-figura {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.repositorio-modal-figura img {
+  display: block;
+  max-width: 100%;
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
   background: #FFFFFF;
-  color: #000000;
 }
 
-body.acessibilidade-parcial .repositorio-nav button {
-  color: #000000;
-  font-size: 18px;
-  font-weight: 700;
+.repositorio-modal-figura figcaption {
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--cor-texto);
+  max-width: 72ch;
+}
+
+/* =========================================================
+   TABELAS TÉCNICAS (MATERIAIS E SOFTWARES)
+   ========================================================= */
+
+.repositorio-tabela-secao {
+  margin-top: 26px;
+  padding: 28px 32px;
+  background: var(--cor-aba);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  scroll-margin-top: 24px;
+}
+
+.repositorio-tabela-secao h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--cor-azul-escuro);
+}
+
+.repositorio-tabela-dica-mobile {
+  display: none;
+  font-size: 13px;
+  margin: 0 0 10px;
+  color: var(--cor-texto-secundario);
+}
+
+.repositorio-tabela-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+  background: #FFFFFF;
+}
+
+.repositorio-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.repositorio-tabela thead {
+  background: var(--cor-azul);
+  color: #FFFFFF;
+}
+
+.repositorio-tabela th,
+.repositorio-tabela td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.repositorio-tabela tbody tr:nth-child(even) {
+  background: var(--cor-fundo);
+}
+
+.repositorio-tabela tbody tr:last-child td {
   border-bottom: none;
 }
 
+.repositorio-tabela-rodape {
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cor-azul-escuro);
+}
+
+/* =========================================================
+   NAVEGAÇÃO SEQUENCIAL NO FINAL DA ETAPA
+   ========================================================= */
+
+.repositorio-navegacao-etapas {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.repositorio-nav-etapa-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.repositorio-nav-etapa-btn span {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+.repositorio-nav-etapa-btn strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.repositorio-nav-etapa-btn.anterior {
+  align-items: flex-start;
+  text-align: left;
+  background: var(--cor-aba);
+  color: var(--cor-azul-escuro);
+  border: 1px solid var(--cor-borda);
+}
+
+.repositorio-nav-etapa-btn.anterior:hover,
+.repositorio-nav-etapa-btn.anterior:focus-visible {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+.repositorio-nav-etapa-btn.proxima {
+  align-items: flex-end;
+  text-align: right;
+  background: var(--cor-azul-escuro);
+  color: #FFFFFF;
+  border: 1px solid var(--cor-azul-escuro);
+}
+
+.repositorio-nav-etapa-btn.proxima:hover,
+.repositorio-nav-etapa-btn.proxima:focus-visible {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+/* =========================================================
+   ACESSIBILIDADE PARCIAL (100% ALINHADA AO global.css)
+   ========================================================= */
+
+body.acessibilidade-parcial .repositorio-page :focus-visible,
+body.acessibilidade-parcial .repositorio-modal-conteudo :focus-visible,
+body.acessibilidade-parcial .repositorio-skip-link:focus,
+body.acessibilidade-parcial .repositorio-skip-link:focus-visible,
+body.acessibilidade-parcial .repositorio-conteudo:focus-visible,
+body.acessibilidade-parcial .repositorio-apresentacao-azul h1:focus-visible {
+  outline: 4px solid #FFFF00 !important;
+  outline-offset: 4px !important;
+}
+
+body.acessibilidade-parcial .repositorio-skip-link {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 3px solid #FFFFFF !important;
+  text-decoration: none !important;
+}
+
+body.acessibilidade-parcial .repositorio-navbar a.principal-logo:hover {
+  background: transparent !important;
+}
+
+/* Espelha body.acessibilidade-parcial .principal-nav a */
+body.acessibilidade-parcial .repositorio-nav {
+  gap: 28px;
+}
+
+body.acessibilidade-parcial .repositorio-nav button {
+  min-height: auto;
+  padding: 4px 6px;
+  border: none !important;
+  border-radius: 0;
+  background: transparent !important;
+  color: #FFFFFF !important;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+body.acessibilidade-parcial .repositorio-nav button:hover {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  opacity: 1;
+}
+
 body.acessibilidade-parcial .repositorio-nav button.ativo {
-  background: #000000;
-  color: #FFFFFF;
-  border-radius: 6px;
+  background: transparent !important;
+  color: #FFFFFF !important;
+  font-weight: 900;
+  text-decoration-thickness: 3px;
 }
 
-body.acessibilidade-parcial .repositorio-apresentacao-azul,
-body.acessibilidade-parcial .repositorio-bloco-azul,
-body.acessibilidade-parcial .repositorio-apresentacao-cinza,
-body.acessibilidade-parcial .repositorio-bloco-cinza {
-  background: #000000;
-  color: #FFFFFF;
-  border: 3px solid #000000;
-  box-shadow: none;
+body.acessibilidade-parcial .repositorio-nav button.ativo:hover {
+  background: #FFFFFF !important;
+  color: #000000 !important;
 }
 
+/* Espelha body.acessibilidade-parcial .login-button / .principal-logout */
+body.acessibilidade-parcial .repositorio-navbar a.principal-logout,
+body.acessibilidade-parcial .repositorio-navbar a.principal-logout:visited {
+  min-height: 54px;
+  padding: 12px 21px;
+  border: 3px solid #FFFFFF !important;
+  border-radius: 7px;
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none !important;
+}
+
+body.acessibilidade-parcial .repositorio-navbar a.principal-logout:hover {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  opacity: 1;
+  transform: none;
+}
+
+body.acessibilidade-parcial .repositorio-tabela-secao,
+body.acessibilidade-parcial .repositorio-nav-etapa-btn {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 3px solid #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+body.acessibilidade-parcial .repositorio-nav-etapa-btn:hover {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  opacity: 1;
+  transform: none;
+}
+
+body.acessibilidade-parcial .repositorio-etapa-tag,
+body.acessibilidade-parcial .repositorio-passo-badge {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+body.acessibilidade-parcial .repositorio-passo-arquivos {
+  border-top: 2px solid #FFFFFF !important;
+}
+
+body.acessibilidade-parcial .repositorio-arquivo-item {
+  background: #000000 !important;
+  border: 2px solid #FFFFFF !important;
+}
+
+body.acessibilidade-parcial .repositorio-page a.repositorio-arquivo-btn,
+body.acessibilidade-parcial .repositorio-page a.repositorio-arquivo-btn:visited {
+  min-height: 52px;
+  padding: 12px 20px;
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 3px solid #FFFFFF !important;
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none !important;
+}
+
+body.acessibilidade-parcial .repositorio-page a.repositorio-arquivo-btn:hover {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  opacity: 1;
+  transform: none;
+}
+
+body.acessibilidade-parcial .repositorio-page .repositorio-bloco-midia {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body.acessibilidade-parcial .repositorio-imagem-btn {
+  min-height: 0;
+  padding: 6px !important;
+  border: 3px solid #FFFFFF !important;
+  background: #000000 !important;
+}
+
+body.acessibilidade-parcial .repositorio-imagem-btn:hover {
+  background: #000000 !important;
+}
+
+body.acessibilidade-parcial .repositorio-imagem-dica {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFFFFF !important;
+}
+
+body.acessibilidade-parcial .repositorio-modal-overlay {
+  background: rgba(0, 0, 0, 0.92) !important;
+}
+
+body.acessibilidade-parcial .repositorio-modal-conteudo {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 3px solid #FFFFFF !important;
+}
+
+body.acessibilidade-parcial .repositorio-modal-figura figcaption {
+  color: #FFFFFF !important;
+}
+
+body.acessibilidade-parcial .repositorio-tabela-wrapper {
+  background: #000000 !important;
+  border: 3px solid #FFFFFF !important;
+}
+
+body.acessibilidade-parcial .repositorio-tabela thead {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+body.acessibilidade-parcial .repositorio-tabela th,
+body.acessibilidade-parcial .repositorio-tabela td {
+  border-bottom: 1px solid #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+body.acessibilidade-parcial .repositorio-tabela thead th {
+  color: #000000 !important;
+}
+
+body.acessibilidade-parcial .repositorio-tabela tbody tr:nth-child(even) {
+  background: #1A1A1A !important;
+}
+
+body.acessibilidade-parcial .repositorio-tabela-secao h2,
+body.acessibilidade-parcial .repositorio-tabela-rodape,
+body.acessibilidade-parcial .repositorio-tabela-dica-mobile,
 body.acessibilidade-parcial .repositorio-imagem-vazia {
-  border-color: #FFFFFF;
-  color: #FFFFFF;
+  color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
 }
 
-/* Responsividade */
+/* =========================================================
+   RESPONSIVIDADE (ALINHADA AO global.css)
+   ========================================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .repositorio-navbar {
-    flex-direction: column;
-    gap: 18px;
-    padding: 20px;
+    height: auto;
+    padding: 90px 8% 20px;
   }
 
+  .repositorio-navbar .principal-actions {
+    top: 25px;
+  }
+
+  .repositorio-nav {
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+}
+
+@media (max-width: 900px) {
   .repositorio-apresentacao,
   .repositorio-bloco {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .repositorio-apresentacao-azul,
+  .repositorio-apresentacao-cinza,
+  .repositorio-bloco-azul,
+  .repositorio-bloco-cinza {
+    padding: 24px 20px;
+    min-height: 0;
+  }
+
+  .repositorio-tabela-secao {
+    padding: 20px 16px;
+  }
+
+  .repositorio-tabela-dica-mobile {
+    display: block;
+  }
+
+  .repositorio-navegacao-etapas {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .repositorio-nav-espacador {
+    display: none;
+  }
+
+  .repositorio-nav-etapa-btn {
+    width: 100%;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 750px) {
+  .repositorio-navbar {
+    height: auto;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 10px;
+  }
+
+  .repositorio-navbar .principal-logo {
+    position: static;
+    top: auto;
+    left: auto;
+    flex-shrink: 0;
+  }
+
+  .repositorio-navbar .principal-actions {
+    position: static;
+    top: auto;
+    right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .repositorio-actions .perfil-config-select {
+    min-width: 0;
+    max-width: 170px;
+    height: 36px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .repositorio-navbar a.principal-logout,
+  .repositorio-navbar a.principal-logout:visited {
+    flex-shrink: 0;
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+
+  .repositorio-nav-wrapper {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+  }
+
+  .repositorio-nav {
+    gap: 10px 16px;
+  }
+
+  body.acessibilidade-parcial .repositorio-navbar .principal-actions {
+    flex-wrap: wrap;
+  }
+
+  body.acessibilidade-parcial .repositorio-actions .perfil-config-select {
+    max-width: 100%;
+    height: auto;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  body.acessibilidade-parcial .repositorio-navbar a.principal-logout,
+  body.acessibilidade-parcial .repositorio-navbar a.principal-logout:visited {
+    min-height: 48px;
+    padding: 10px 16px;
+    font-size: 16px;
+  }
+
+  body.acessibilidade-parcial .repositorio-nav {
+    gap: 14px 20px;
+  }
+
+  body.acessibilidade-parcial .repositorio-nav button {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 500px) {
+  .repositorio-navbar {
+    padding: 16px 15px;
+  }
+
+  .repositorio-actions .perfil-config-select {
+    max-width: 145px;
+    font-size: 12px;
+  }
+
+  .repositorio-navbar a.principal-logout,
+  .repositorio-navbar a.principal-logout:visited {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .repositorio-conteudo {
+    padding: 25px 15px 60px;
+  }
+
+  .repositorio-nav {
+    gap: 8px 12px;
+  }
+
+  body.acessibilidade-parcial .repositorio-nav {
+    gap: 10px 14px;
+  }
+
+  body.acessibilidade-parcial .repositorio-nav button {
+    font-size: 15px;
+  }
+
+  .repositorio-arquivo-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .repositorio-arquivo-btn {
+    width: 100%;
+  }
+
+  .repositorio-modal-overlay {
+    padding: 10px;
+  }
+
+  .repositorio-modal-conteudo {
+    padding: 12px;
+    max-height: 95vh;
+  }
+
+  .repositorio-modal-figura img {
+    max-height: 65vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repositorio-imagem-btn img,
+  .repositorio-nav button,
+  .repositorio-arquivo-btn,
+  .repositorio-nav-etapa-btn,
+  .repositorio-modal-fechar,
+  .repositorio-navbar a.principal-logout {
+    transition: none;
   }
 }
